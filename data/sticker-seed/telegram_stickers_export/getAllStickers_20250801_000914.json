@@ -1,0 +1,1470 @@
+{
+  "api_call": "messages.getAllStickers",
+  "timestamp": "2025-08-01T00:09:14.258341",
+  "result": {
+    "_": "AllStickers",
+    "hash": -8260131529873260996,
+    "sets": [
+      {
+        "_": "StickerSet",
+        "id": 1983652455501529100,
+        "access_hash": -519789122672946496,
+        "title": "Cyclops Argu",
+        "short_name": "Cyclops",
+        "count": 27,
+        "hash": 1951956390,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:54+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1a01af05dc6a804a01804d016446484c5f54654a465845624c5a506e7d694902855ca241ad458180446144644256426e844608824789508a5783545246088848019c4fb59b8702a38482b449be49a2418608828a028a9985b4778804649b8f86860785880980878692879984a042bd4489028080914793479246a241a19381a3558705758809488453825a86478450a557ad599d48009f4b059f"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 11210
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -796853043,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 794326550395748366,
+        "access_hash": 3391930035627485943,
+        "title": "Elmo",
+        "short_name": "JustElmo",
+        "count": 23,
+        "hash": 1556585390,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:53+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1a01b004dc5485634c735051446081704b47454a50505449465a44644a4e4852565d5f4a4956495e574e554265477343484d4c4f56434b8450855a804243454348435281678b77874a935099598243494f42568242a84db658844389468d498180485f48624160957cb247019648b04386078b858389878e8d8181818684858b459255a05bab5289038a8a01b8838e49a948af8593bb988606a1888a438e429680829d9fa1ac8591809d80ae80898990859b42894d8d4f944289829780a145a05e9f65a84687498f50954e8c6a8e6f93518e589e70a046814c41528050845a8f6c90"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 7111
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -419815606,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 1494180970083909639,
+        "access_hash": -7521263907675322763,
+        "title": "Gulya",
+        "short_name": "PigeonGulya",
+        "count": 33,
+        "hash": 1151029881,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:53+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1a09ad02dc75824b004b4e09704702460747065405815b008605779009470099006b8b09a88d069306bf9c0767b14a03870350048704"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 4265
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -822677375,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 3191530815439765510,
+        "access_hash": -2234636751198461842,
+        "title": "Tired Person",
+        "short_name": "VeryTiredPerson",
+        "count": 21,
+        "hash": 1637264007,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:50+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1a03b208dc4705824f026550094b054d7c494c05495206804a8154815e8081468247824781508358804a444953455a8345934e94528145565143608645934598498242424443464248414f825688539f5fb166934888014988034a8a46814e934d8b8085809184838188878a848649884f954b9486a6a6aea98a839b48a84586828c888d8f81834689438a8f88a242af8f898d4391449b80808e8c8f8d868689908b9888a04aab508607469b8eab8c8609818f4a964fa2489843bd4d890058870148058a074f098a06"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 6604
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -218660516,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 972988179067961359,
+        "access_hash": 3482123222631142181,
+        "title": "A Cat in a Hat",
+        "short_name": "CatInHat",
+        "count": 21,
+        "hash": -588657811,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:49+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "2103b009dc4702434e085654097d47454e8555434c4e9552019b540785598e4a02ad4a07a145b89b8800aa828180448246824289848b8380808b548b5481444a44484783488b4c9152884687898c86a655484fa35c8a4283898f8999428845914c82419b839b8580834487438a81828681888281818a878b858141844b8848a19b8e94889c8081818d818e81834488418a8b888b42858f80829e46a88a99ab5a96026c9b02428947a550a848844d484e4846824a8650884f8661867186"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 2917
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -1962341005,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 2562980648230846480,
+        "access_hash": -5442261713568784681,
+        "title": "Dev",
+        "short_name": "Developer",
+        "count": 26,
+        "hash": 1370575703,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:48+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1900b001dc45814b454f484646484e4d54474762506d594444515655574381438444864486498b4f9046854e8b568d4381464649454c83470594480186454da555ad5f8c51426581778259935e9a7083484453845d8344934a924f476c524801484c05835089699476884a8c918e8c8c5aa24702860947029080459f449ea34d8605858a00879282a642b34f84448d57954f8d8b4fae55b7428390859d928c8c9faa99bc458e514753458080879d879f849883af848702818f9b9196aa4491528d5c95468649a34cac468d4d9a56a65297669b7aac47864a915297458448434b42548643905683818081828083428345824783"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 7577
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -322940621,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 493832131353509906,
+        "access_hash": -5456234654241681316,
+        "title": "Wizard",
+        "short_name": "wizard",
+        "count": 31,
+        "hash": 1506999305,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:44+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1f05b200dc48028251077552064e01435d807b804808804b8567817145494d06494c057289668c04538e035e8d49ae7486054607aa6189085d8e074c8e85a39490a24b896f906f918183858588888889949c9fa1928990048e8e02b9509f4b05904c02994486809f80a6808e46ad80b984899b94a2a199b0838a07708c06538766887989"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 23979
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 980845785,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 778160933443731495,
+        "access_hash": 5868005191320298732,
+        "title": "Love Birds",
+        "short_name": "LoveBirds",
+        "count": 21,
+        "hash": -1483382482,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:44+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1907b105dc4605814d054a5204786c6b6f4a04705002814e87480985490442465b82574f845195819b4481819376ab47038606789608739e05559c8cb89e8701b9878b89998fa48285984b9b8385935288589142848196819b83b7848f015894006586064c03880453018804"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 7409
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -1237215766,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 1983652455501529095,
+        "access_hash": 6036960882663669287,
+        "title": "BT21",
+        "short_name": "BT21_BTS",
+        "count": 27,
+        "hash": -535824412,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:32+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1909b208dc78804c058150096854525c6a5c46098045824a804f4141514852496a5c6c4802474b04a25d8904608d024888858f92989584828700468800468a80a48aac8689438f4f9753a2538708548b0343aa95be87049c8b0248895e8f6396438581928097439d54b66c87006b9a49059c4e039c"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 8151
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -1732919792,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 794326550395748371,
+        "access_hash": 1824603210821023024,
+        "title": "Speedy Elf",
+        "short_name": "SpeedyElf",
+        "count": 23,
+        "hash": 1316195371,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:32+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1a01ad02dc708349034b4d006748464e51575645434c4251435545694f795c4a496a6356709049a250b554838188818a428245804b8150835a8d729d47009359ae6a870673864193419744834389528b559058a8698606749c4b86054f89054386838c89938a86808a468f48a04b86058d8608ae86b94706880849089d444a4353445d424e6b9b6ea041829385a58f938ba49ab0ad909891b09787068185bf8d87029d84884a964e9b54966fa54706ab45824c8051834e875e9e73a85d8e7b95490296"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 4987
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 1406156743,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 2394781740280315925,
+        "access_hash": 2860335303567311967,
+        "title": "Jelly",
+        "short_name": "ColorfulJelly",
+        "count": 33,
+        "hash": 2021716968,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:30+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "2509af02dc4c8454485d4b52446e8546048575824a094150004e51446281714a544e665f707560470890530988015808914da756be5383808684888386438a498f4e8e4da155b4598f43b786ba85884291519a559349a183ad808942905ca05691875696549d848c939396a282874394819b878e9b9ba5aaa5b887049005a296074f99669776a6508f589c719c"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 13925
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 110410809,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 1860749763008266246,
+        "access_hash": -3802303985581361420,
+        "title": "Frankenstein",
+        "short_name": "FrankensteinMonster",
+        "count": 17,
+        "hash": 954329895,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:29+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1f03b201dc5e80755d4604754245414c455042424584478446824e8152444f4d876c816a43814f8451864484438e48934f9068887742564d716673460581498153875980808a4788485d4973686f47038252a760a86481517f66784809877292004c0897004b02a98ea8bfb689058285828c868f848389818d80838189878c8798819c4cb38f9295a7860896890543845189528c428444a143a5828999949f9a8d8e97a19bb3838c86a081ab4d9c4c0189084f048a00"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 22033
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -1405691777,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 643524467607207995,
+        "access_hash": 441230852766076672,
+        "title": "Snailhare",
+        "short_name": "Snailhare",
+        "count": 31,
+        "hash": -682042366,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:29+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1509b105dc47038053095155004a0745668847049b4a06864b8e54955e83448d4b884b4380698e5a469459a74eb5589852a66b860878aa5388074d8d01548080495f4a6147554e71824608a570870342880545864188488d4b944eb04c860783880486059ea30669a90672aa4c04b85208ba"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 20626
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 1135765574,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 643524467607207983,
+        "access_hash": -4205111246289127837,
+        "title": "Stealth Moon",
+        "short_name": "StealthMoon",
+        "count": 31,
+        "hash": -239860927,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:28+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1909b106dc7e804c025c500447034f065104a96c0499046300950789078e07aa064900aa03"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 20314
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 2033836670,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 2562980648230846488,
+        "access_hash": -2229370793508592609,
+        "title": "Crow",
+        "short_name": "AngryCrow",
+        "count": 33,
+        "hash": -2099998084,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:26+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1a01af03dc7d834c01565004460451015100926d0698026404960089008f09a9094708aa08"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 7463
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 463716202,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 328917524764688479,
+        "access_hash": 372334085922947852,
+        "title": "Premium Gifts",
+        "short_name": "PremiumGifts",
+        "count": 30,
+        "hash": -531818775,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:26+00:00",
+        "thumbs": [],
+        "thumb_dc_id": null,
+        "thumb_version": null,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 794326550395748364,
+        "access_hash": -8774059737663895344,
+        "title": "Scarf Ace",
+        "short_name": "TeddyBear",
+        "count": 24,
+        "hash": 833827998,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:25+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1905ab03dc76804b014c4f02715f5c714607724a09804683738374474d545359624d64824901ae49058c419781a286808090899089914b9d4eb04f9142a149b24aaa448803848c03898f82998da6918080a357be4dac91af8704998a094384508c5191418583908395829682ac4486065988094b068c0354018c03"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 6645
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 996215626,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 2562980648230846477,
+        "access_hash": 3839766327417610500,
+        "title": "Shinobi",
+        "short_name": "ShinobiAssassin",
+        "count": 28,
+        "hash": -1380416573,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:25+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1a04ac02dc79804c03805102616d5e7d47037d4c05804f008d0456099a085806a7458802478c01849d89b3ab92bf44835e895f8a8182939495969395a1afaa8704bb90087c960954069701"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 2790
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -462699531,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 2394781740280315947,
+        "access_hash": -8337017608537304327,
+        "title": "Rooster",
+        "short_name": "Rooster",
+        "count": 27,
+        "hash": -1076130301,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:28:24+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1806b300dc4606434e094a53077e434454505453816da65009b75505844a996c977544506b656f460746669a669c6c834a4254835e976f8a06458d078e968ea5a0b9b08b879c89a592860886058a048f018d039709858f9f88049a890742854e84518875b64e06860755088606"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 8035
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 1133061358,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 921208938110648332,
+        "access_hash": 794296924574605771,
+        "title": "Yoko",
+        "short_name": "YokoChan",
+        "count": 22,
+        "hash": 1806548653,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:59+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1905ad01dc7c414d09485205744c4c565b586c8146824c8051454c5251565f465342748f460685448d46914c84468656895e8080638867864c464b6f4a7c8157b085b84282414d4709984908a2528809ab8901ab8f804975ac528885968c9b95868b55934c959784ae8986098f8681585953698349b35ebc5a928784ad8fb682819249954a96498604548805419c994c8a044c8a058588a043a788858849bd5286044f865f556d53818080978099428f469e4dac4a9245a752b94b8e5c966d97458049434d4146834a8b4f905793759948029a"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 5887
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 1085694377,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 234944112774610947,
+        "access_hash": 3706459562617140532,
+        "title": "Harry Gorilla",
+        "short_name": "HarryGorilla",
+        "count": 27,
+        "hash": 675376730,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:58+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1a00b301dc65804708804b025246434d4f525146424e845380474687470880480844466e87735a44574275987e854199819b428445804b05814d018648098907540893034f01928ba09badabbb8609b08d05b196008086448e80938688ae4bb2a885be69aa72b2458586880180880644844c4252804281418643884687508c598f5d8c7e8d49038e"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 2995
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 201435421,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 1048388279864393771,
+        "access_hash": 8136906038395370779,
+        "title": "Bunny",
+        "short_name": "AsianBunny",
+        "count": 27,
+        "hash": 614681203,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:57+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1809b101dc4605424f004153047a6875444a02924f028b588d729c470484469755985d824a495f4b6a455748724447048c460688007d8b0652949897b8a5870780818a4d965a8e509f5eb269ae5b8b035c8d099d94ab6d8604470288004281548b538e848e9a9ea2ac8c968eb09a87008b969aa79e8604968d014d048d0656048d06"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 7683
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 300363495,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 1471004892762996743,
+        "access_hash": 1828116097948111657,
+        "title": "R2-DOG2",
+        "short_name": "r2dog2",
+        "count": 27,
+        "hash": 533562968,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:57+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1908b207dc4d07885004480651045400814b814703414707434448814c804b41554a5b525a665251059654019d55abb4ae8608838f84a384a38441a75fb866ba568d05559301888a85918c9b928181825585648453954709b172a6a7b08f029393074a906291639242824286084387074c8b0860930550079309"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 12636
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -1158470671,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 2562980648230846492,
+        "access_hash": -4380212461388408925,
+        "title": "Amanita",
+        "short_name": "AmanitaPhalloides",
+        "count": 28,
+        "hash": -1813259986,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:55+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1006ae05dc6b824b09454c057d4364924605a749018080514c514d4b47564f5d5b4e56497a967fa146a99b8607a68281824483468f4f985d9f7283468c548652808067a35d88854ea156a35a8859877ca64609a64caea28700b089859f42a38d8592538154824683b6adbdb1ac9c8f00ab8e048b024586054d088c0653058e016c8b49028d4d068d"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 16881
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -2051946748,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 1261586479298117644,
+        "access_hash": -8380909658218602772,
+        "title": "Muffin",
+        "short_name": "Muffin",
+        "count": 28,
+        "hash": 1068916677,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:55+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 9414
+          }
+        ],
+        "thumb_dc_id": 1,
+        "thumb_version": -1420890260,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 794326550395748370,
+        "access_hash": 4927478431589292211,
+        "title": "Captain Whale",
+        "short_name": "CaptainWhale",
+        "count": 23,
+        "hash": -1330848651,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:53+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1902ad08dc74494a064a4f036845435281544742468454805a44464e8355826044626a5f4609814f9f4fa94e85818e89908482448249824e804356545764426da56cac768e558d7aa44703995087008289014884424548474c454a4355835e9158a681ae8084809a61ba5d8700879b8606af89009092b845870490888a879a80a4438548894d8c4281468145838789979697a3818f489c48aa808e869a80a8448a4e8f53974d954eb2588703428547824b845a8b709547089951827942460887"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 16411
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -1446573939,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 328260442013040661,
+        "access_hash": 4022436123496293974,
+        "title": "Dolphin Jumpy",
+        "short_name": "DolphinJumpy",
+        "count": 23,
+        "hash": -1014083598,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:52+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1607ad03dc4607844c08644f094904694706595109a657089251b25dbd6787478056905a8e43aa41b6888282838685878a839882a2858d84988ba48fb993b4908908bc8181b442870397a4aa818a026d8b08478263885f95838b8a948ba084a75c8800460589004e846547694746824b87528a558a6c8f460790"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 9702
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -808943014,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 1145788388561911817,
+        "access_hash": 869963896390198636,
+        "title": "Mushroom",
+        "short_name": "Mushroom",
+        "count": 30,
+        "hash": -1500412761,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:51+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "0d05b208dc5b8057635f73414249804a454964864705804b018143464249435c4846085647027746689e4801b64a08ac708b094b0292094a09b7828a08ab8e098706a09b8704bf88078a058ca9598607798801448259865b8942868097809e809987bc41880443874c824d844a9043b35fb5548158535f60808171864609874c814906474909454a86469e5d9e"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 22310
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 806852203,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 1391391008142393347,
+        "access_hash": -3498467746014225681,
+        "title": "Bob the Jellyfish",
+        "short_name": "BobJellyfish",
+        "count": 28,
+        "hash": -926631809,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:51+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1105af00dc548960526f544781498c4f8f5d8e72517d675060574702574a0780498356815f485e55694847068b5e9d5caf6d8e4c9661a26fa86d890647088f0648018701448d08a0910988098a8e90a29ab090939f9fa1b9829247a04ab0459b42b54a8709489a56ba7186084682508055824d86519362955582594b6a82518e658f79834342454748474480558f618f49805a4d604c49824e905a92"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 4159
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 1526174830,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 234944112774610948,
+        "access_hash": -3653597248834729840,
+        "title": "Boy's Club",
+        "short_name": "BoysClub",
+        "count": 30,
+        "hash": -755626336,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:50+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1901b001dc68464907834d0354695a46084c0747005105815180628372824c90618e6c81444848494d4146814e8153434a4a544d5f4a63414800a74901aa4b88018f8a01b28488889d8fa280818a02498c0846828194849583935cbe49018a037cb6a95d87055489088285898a8c8e8b8f91a095b19087055293044803970962974809964c0896"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 21629
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -233456831,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 328260442013040648,
+        "access_hash": -3639242567895525453,
+        "title": "Feisty Fox",
+        "short_name": "TrickyFox",
+        "count": 19,
+        "hash": -664803434,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:49+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1809ae01dc48068054055455074c05435c8a71904705834e835f856d81468651845642474c505056535c687a694903814b4156895da2588907498d03868984968fa0909382ac498605489180be8c8705888d449b50a956a64f8a09598e0581aa9f6e8a00798c054388a68c01a68e04808b044e038e0157028e01"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 9847
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 22366422,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 794326550395748369,
+        "access_hash": 1077324275509459849,
+        "title": "Cubigator",
+        "short_name": "Crocosaurus",
+        "count": 30,
+        "hash": 1876104403,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:48+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1901ac00dc6a4551026053077d4c4d5b50015051079058b45b87036d83428352845588589d6ab76d9843a887bb9684838a4390439581ac8486058787819f89a5879a4a86095b89064da09185b2858704819290998eae418f4d9651a3438b809a42a642884a834d854f8a679d73ac41818387808a5c9e480587054c088707"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 7644
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -1728256809,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 2644336189334618119,
+        "access_hash": 5546903581485340304,
+        "title": "Chilled Cat",
+        "short_name": "CatCatCat",
+        "count": 24,
+        "hash": -603775709,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:47+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1c03b301dc4607814d0858520647025f5f7c4703694b09844a9452975a844d416341708059877485470681424852455482428782898087458e6892719060a97c87004801b0634b8803b78903a08487034687086b83514b6247728450954c9f459e93b4b28608880184898faf97b4848289428e80838147974799819088a489b5828e41a383af848b9f92a3b38c8a014a04920653049208"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 27811
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -309745042,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 1901206392136531972,
+        "access_hash": 5537668124295078805,
+        "title": "Life’s a Peach",
+        "short_name": "LovelyPeachy",
+        "count": 23,
+        "hash": 1061463722,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:47+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "2108af06dc4c8158416444584774667a6880804705a749019e544a88688071434356435b45684b47066349044703754b03ba55028f0458089547b0538701518701868f03ac93078a0187078a02a19509490698018080869186928ba390ae59ae"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 4336
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 856317806,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 1137162165791227915,
+        "access_hash": 5684787300719190837,
+        "title": "Buddy Bear",
+        "short_name": "Buddy_Bear",
+        "count": 28,
+        "hash": -790439749,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:46+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1806af02dc7d81530041550547024c648c66907781425478554702814f8b798a7e814447464a4a4e544f738247009256b655870747848286888b898c81ad56bc5a9745b5448706449c808607428903888e86a296b1978981a96587094997919bb68b870644864b894e8f43858c9f8ca8829181a346b441854c974b9b838e998f95b14888015109880858008809"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 12751
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 733077545,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 1391391008142393345,
+        "access_hash": 3331386204763830256,
+        "title": "Hot Cherry",
+        "short_name": "HotCherry",
+        "count": 34,
+        "hash": -161641930,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-31T15:14:46+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 5632
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -654056117,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 1137162165791227913,
+        "access_hash": -2103319512749794452,
+        "title": "Green Lezard",
+        "short_name": "GreenLezard",
+        "count": 28,
+        "hash": 1613705270,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-21T01:22:39+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1a04aa09dc49028352056658024a0844464b4a4d52434d86578562814d485848658061954604b147099c4f86084e8905828c87999fa59c8481464d474e474d4e5b5269475d8a78a9789180a08ba899848682968a958642834d8552864c8f549a5aa45187038d8604b4438f5bae5cb881868f429447904fa459ba5ab14389059b8a018708818b449842a281848587878b899180a34ab267be50008a0557008a07"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 7357
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -616995592,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 1494180970083909634,
+        "access_hash": -3849433045420140648,
+        "title": "Donut",
+        "short_name": "DonutTheDog",
+        "count": 31,
+        "hash": -981110774,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-21T01:22:16+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1908ad08dc7a814b044d50026d7b6848044b0146095109845395649874855c5247008e4900a154b78e8801928b82a24aad4c9544ab45860544a48187048a8a079989859993a3948f82a750860748b4908588038e8b03ab8f004908950556019504"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 16031
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -328958738,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 643524467607207978,
+        "access_hash": 4486997188136863169,
+        "title": "Croco",
+        "short_name": "MrCroco",
+        "count": 34,
+        "hash": 1480548292,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2025-07-21T01:22:04+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1504b103dc5f825967557b886b9c4803ab4c0482454b8458895387668e7995618a4908a84d039770588849029d4b039a5ab673880447048c49a353ac5f82434148804b835b9575af7e9246a843b887848386888b899083a845bc81a7898b0388088c088c01858a82984c984d805b4c58468a8ea4ad948604488956845e8144424a494a45479a639663974989519759a25ba44a038e084f008f00"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 12301
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 2144257694,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 3013572590741487622,
+        "access_hash": -8691329557586695107,
+        "title": "Twister the Dog",
+        "short_name": "TwisterDog",
+        "count": 19,
+        "hash": -445044663,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2022-10-13T15:45:00+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1a00b101dc6d824900514b09744e4f5262627049044804490557064460039251a562bc6b9348ac47860480858289888f8886808b4791499246a946bc8189049f8e0490038c04990445984daf5a860744864b8b4e91448a439a47a554b8470889004d068901"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 5789
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -1737644873,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 63200997811421198,
+        "access_hash": 6930103799411034779,
+        "title": "Gestos LoL",
+        "short_name": "GestosLol",
+        "count": 106,
+        "hash": 1352640283,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2023-01-05T17:27:28+00:00",
+        "thumbs": [],
+        "thumb_dc_id": null,
+        "thumb_version": null,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 773947703670341644,
+        "access_hash": 124829482809856770,
+        "title": "Duck",
+        "short_name": "UtyaDuck",
+        "count": 40,
+        "hash": 1144518758,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2022-11-28T03:52:28+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1b03af09dc7c804c054751076663547a76470149017750068b0461059c005d088b049993028c089302980280a94c8806678b076eb54b09860752058608"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 3272
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": -848957378,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 1048388279864393752,
+        "access_hash": -1134539965055814109,
+        "title": "Tom and Toodles",
+        "short_name": "TomToodles",
+        "count": 25,
+        "hash": -338581066,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2022-10-09T10:12:35+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1a06b005dc708648054f4c03674b46564a61524e4b585a65654c4a5a84634448488655885c82475d99638a475196689c7580414480454143424448424c884e9a5aa1688245454a464f4757437144470342635a4c04594c05a15d8b04818e05938584999c9c9c87808e8093448543874b8b509257af6b87067286424c87528b44837db371b58781b55b86075e8943a24b9c44428371927d9b43824b8648878f829d84ac87818093569557a45b88046a8c0861888197839b8b84884fb051ba4aab4588044b8c0681854b984a9c868e9a98a0a78386488d478e8a8d9b9d9cb081936447634699b0498f5ea14e8d599c6aa84a87578a6190619579a34907a4"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 8820
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 1620121425,
+        "thumb_document_id": null
+      },
+      {
+        "_": "StickerSet",
+        "id": 2562980648230846478,
+        "access_hash": -7661934517282744536,
+        "title": "Orangoutang",
+        "short_name": "Orangoutang",
+        "count": 27,
+        "hash": 818829516,
+        "archived": false,
+        "official": false,
+        "masks": false,
+        "emojis": false,
+        "text_color": false,
+        "channel_emoji_status": false,
+        "creator": false,
+        "installed_date": "2022-08-20T03:27:05+00:00",
+        "thumbs": [
+          {
+            "_": "PhotoPathSize",
+            "type": "j",
+            "bytes": "1609ae04dc4703834e066b4f024c0042528263857480434e935085434d8857896380414381448043424a47474b874c914e915d80568f6b8e4605814b46564562804c83628d698242868088418545874f8c5486489b5ea75986834ea949a588478857905b86438b8a8b8aa44f8706518b04459387a591b49e898791939a99838186428981858187958a9a888c978f9ea0848b849787a2879a95ada286088284898d8693428451824f8488889a9a94a8458a5147554542818185418844954eac5dbd6eb54c06870253048702"
+          },
+          {
+            "_": "PhotoSize",
+            "type": "a",
+            "w": 100,
+            "h": 100,
+            "size": 7434
+          }
+        ],
+        "thumb_dc_id": 2,
+        "thumb_version": 1003934222,
+        "thumb_document_id": null
+      }
+    ]
+  }
+}

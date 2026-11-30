@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Telegram PhotoPathSize Data -->
+<!-- Type: j -->
+<!-- Bytes Length: 197 -->
+<!-- Raw Hex Data: 1a01ac05dc7a824b04584f0246075a5e6c47016e4b01814d855f826b8043454447474346824f815344494b4b4a5781468749884f834b4854816284458c478f4b8547815189588343b052b651848087848b8483808a488e488842908496839342a54db94e9641ac80860585888392889a8986808c45934486818c889189848088448c448480b18db38f8b8886928a9983848c878f8b8b8e819782a38186888b8892818a488c4a944185838b8092418345854689459483b045870656880349078e0252028e03 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <style>
+      .path-data {
+        fill: #666;
+        stroke: none;
+      }
+    </style>
+  </defs>
+  <!-- This is a placeholder SVG. The actual path data is in the comments above. -->
+  <!-- To properly render this, you need to decode the Telegram path format. -->
+  <rect x="10" y="10" width="80" height="80" class="path-data" opacity="0.3"/>
+  <text x="50" y="50" text-anchor="middle" font-family="Arial" font-size="8" fill="#333">
+    PhotoPath
+  </text>
+  <text x="50" y="60" text-anchor="middle" font-family="Arial" font-size="6" fill="#666">
+    Type: j
+  </text>
+</svg>

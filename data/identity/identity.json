@@ -1,0 +1,6 @@
+{
+  "name": "Yougram testnet",
+  "description": "",
+  "icon_ext": ".png",
+  "login_code_message_template": "Your YouFragment/Youkeeper code: {{code}}. Do not share it."
+}

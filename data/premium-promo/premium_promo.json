@@ -1,0 +1,816 @@
+{
+  "api_call": "help.getPremiumPromo",
+  "status_text": "By subscribing to Telegram Premium you agree to the Telegram Terms of Service and Privacy Policy.",
+  "video_sections": [
+    "no_ads",
+    "voice_to_text",
+    "faster_download",
+    "profile_badge",
+    "more_upload",
+    "advanced_chat_management",
+    "animated_userpics",
+    "animated_emoji",
+    "infinite_reactions",
+    "emoji_status",
+    "translations",
+    "peer_colors",
+    "wallpapers",
+    "saved_tags",
+    "last_seen",
+    "message_privacy",
+    "greeting_message",
+    "away_message",
+    "quick_replies",
+    "folder_tags",
+    "business_bots",
+    "business_hours",
+    "business_location",
+    "business_intro",
+    "business_links",
+    "effects",
+    "todo",
+    "gifts",
+    "pm_noforwards",
+    "ai_compose",
+    "rich_formatting"
+  ],
+  "videos": [
+    {
+      "id": 5814500255441357739,
+      "access_hash": 5876417653416908580,
+      "file_reference": "006a63fcedd8cb6da8a316abc35b1863b204d2dd55",
+      "date": "2022-05-31T14:57:43Z",
+      "mime_type": "video/mp4",
+      "size": 2650178,
+      "dc_id": 4,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS_NoAds_Screen.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5384493318086337830,
+      "access_hash": -331874622792987941,
+      "file_reference": "006a63fced6b96f1915f4be9a2d0171edff539fd22",
+      "date": "2022-10-24T20:37:43Z",
+      "mime_type": "video/mp4",
+      "size": 2434016,
+      "dc_id": 2,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS Transcription.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5226498067020126508,
+      "access_hash": 870485869659988995,
+      "file_reference": "006a63fced86c6c5ed52baea5497d81a223575e1bf",
+      "date": "2022-05-27T14:05:18Z",
+      "mime_type": "video/mp4",
+      "size": 2493955,
+      "dc_id": 2,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "Faster Download Speed.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5226558527274753014,
+      "access_hash": 8840566681793933904,
+      "file_reference": "006a63fced88ea25ef71fe3a8ba61ed07295bbe2e3",
+      "date": "2022-05-27T14:11:26Z",
+      "mime_type": "video/mp4",
+      "size": 1180133,
+      "dc_id": 2,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "Premium Badge.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5814500255441357740,
+      "access_hash": -8067344198074618017,
+      "file_reference": "006a63fced096bdeb5db0ed12fa487fa5f20f7549c",
+      "date": "2022-05-31T14:57:56Z",
+      "mime_type": "video/mp4",
+      "size": 2591646,
+      "dc_id": 4,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS_4gb_Screen.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 4958637037126157125,
+      "access_hash": -7937824656612100231,
+      "file_reference": "006a63fced4d6a36ba3bd5daa0a7580c6c15f1f128",
+      "date": "2022-06-03T15:23:19Z",
+      "mime_type": "video/mp4",
+      "size": 1632444,
+      "dc_id": 1,
+      "attributes": [
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 1170,
+          "h": 1754,
+          "duration": 4
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        },
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS Chat Management.mp4"
+        }
+      ]
+    },
+    {
+      "id": 5246702198770899583,
+      "access_hash": -1654503375038611123,
+      "file_reference": "006a63fced5b65eb35b20a7ae739a8972a61386005",
+      "date": "2022-06-03T11:18:54Z",
+      "mime_type": "video/mp4",
+      "size": 2434041,
+      "dc_id": 2,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "Premium Userpic.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5409320973541317897,
+      "access_hash": 4421557904393612776,
+      "file_reference": "006a63fceddba75dc86bc26c444bb060e4e7511e0c",
+      "date": "2022-07-28T14:26:05Z",
+      "mime_type": "video/mp4",
+      "size": 2927879,
+      "dc_id": 2,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "Premium Emoji iOS 2x .mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5816562509758336352,
+      "access_hash": -4384303922409320683,
+      "file_reference": "006a63fced0c1f5eeb180f8018d502a46f49b48b02",
+      "date": "2022-09-06T12:02:29Z",
+      "mime_type": "video/mp4",
+      "size": 4198766,
+      "dc_id": 4,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "Display_iOS.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5239981945047227722,
+      "access_hash": 2628252288203221663,
+      "file_reference": "006a63fcedf09f94ab4f45f716fff6b53f19367401",
+      "date": "2022-09-06T12:28:08Z",
+      "mime_type": "video/mp4",
+      "size": 3794649,
+      "dc_id": 2,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "Premium iOS.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5944797945315462877,
+      "access_hash": 670729872857691742,
+      "file_reference": "006a63fcedd03da2762ebbad953291a17028260779",
+      "date": "2023-01-24T08:52:24Z",
+      "mime_type": "video/mp4",
+      "size": 4771892,
+      "dc_id": 4,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "Premium Translate iOS Premium_1.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5127627348635550805,
+      "access_hash": -5246078788174028100,
+      "file_reference": "006a63fcedc3f4a2a4809eb4e4a80e2670c9b20ff1",
+      "date": "2023-11-28T12:33:19Z",
+      "mime_type": "video/mp4",
+      "size": 3946068,
+      "dc_id": 1,
+      "attributes": [
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 1178,
+          "h": 1752,
+          "duration": 7
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        },
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS Colors.mp4"
+        }
+      ]
+    },
+    {
+      "id": 5127627348635550783,
+      "access_hash": 1257383383275656366,
+      "file_reference": "006a63fced25617e2965dc10dd326e62e926a2f472",
+      "date": "2023-11-28T10:06:39Z",
+      "mime_type": "video/mp4",
+      "size": 5076325,
+      "dc_id": 1,
+      "attributes": [
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 15.5
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        },
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS.mp4"
+        }
+      ]
+    },
+    {
+      "id": 5882098457950294208,
+      "access_hash": -3432314557612535159,
+      "file_reference": "006a63fced3490424025bd9a27700c9649e3db1083",
+      "date": "2024-01-26T13:43:28Z",
+      "mime_type": "video/mp4",
+      "size": 6372375,
+      "dc_id": 4,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "Tags_Paywall_iOS.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5318812994568732242,
+      "access_hash": -3821447760823127009,
+      "file_reference": "006a63fced59ebcc60ad6fc4f129504955f8b37bf9",
+      "date": "2024-01-31T10:05:01Z",
+      "mime_type": "video/mp4",
+      "size": 5276817,
+      "dc_id": 2,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS Last Seen.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5334751085628253912,
+      "access_hash": 7296961059201518522,
+      "file_reference": "006a63fcedaf8c05dda9798c4810b84958768f60af",
+      "date": "2025-02-27T12:49:30Z",
+      "mime_type": "video/mp4",
+      "size": 2831733,
+      "dc_id": 2,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS Message Privacy 720.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5965269254096818447,
+      "access_hash": -2377602212858543285,
+      "file_reference": "006a63fced685f88e84d3f1006a70a74cc75fa70d9",
+      "date": "2024-02-23T13:28:40Z",
+      "mime_type": "video/mp4",
+      "size": 2945450,
+      "dc_id": 4,
+      "attributes": [
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 4.5
+        },
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "Greeting Message iOS.mp4"
+        }
+      ]
+    },
+    {
+      "id": 5965269254096818449,
+      "access_hash": 5367846070429356658,
+      "file_reference": "006a63fced4596ee6880d07990a4a28c772407e4b0",
+      "date": "2024-02-23T13:29:00Z",
+      "mime_type": "video/mp4",
+      "size": 2905689,
+      "dc_id": 4,
+      "attributes": [
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 4.5
+        },
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "Away iOS.mp4"
+        }
+      ]
+    },
+    {
+      "id": 5384418740274216984,
+      "access_hash": 7140117943484213359,
+      "file_reference": "006a63fced7d75d17beeeab75edd57828fbaf3aa13",
+      "date": "2024-02-22T13:41:12Z",
+      "mime_type": "video/mp4",
+      "size": 2136147,
+      "dc_id": 2,
+      "attributes": [
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 10
+        },
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS.mp4"
+        }
+      ]
+    },
+    {
+      "id": 5965269254096818453,
+      "access_hash": 6714500124543158306,
+      "file_reference": "006a63fced41029cccc08d190b977505487e3c5d47",
+      "date": "2024-02-23T13:29:42Z",
+      "mime_type": "video/mp4",
+      "size": 1701731,
+      "dc_id": 4,
+      "attributes": [
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 3.5
+        },
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "Folder Tags iOS.mp4"
+        }
+      ]
+    },
+    {
+      "id": 4904526543755152232,
+      "access_hash": -2349395927026334632,
+      "file_reference": "006a63fcedc2320c8462d3dcb9011b834147d3589d",
+      "date": "2024-03-26T09:05:38Z",
+      "mime_type": "video/mp4",
+      "size": 3244163,
+      "dc_id": 1,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS ChatBot.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5965269254096818451,
+      "access_hash": 7140275670687734777,
+      "file_reference": "006a63fced9c73cbbc5825c860551b5b1b23fc1d69",
+      "date": "2024-02-23T13:29:26Z",
+      "mime_type": "video/mp4",
+      "size": 2338401,
+      "dc_id": 4,
+      "attributes": [
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 3.5
+        },
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "Business Hours iOS.mp4"
+        }
+      ]
+    },
+    {
+      "id": 5965269254096818455,
+      "access_hash": -2290796810751594069,
+      "file_reference": "006a63fced614f8a48018cc830a0587d0488fb2d36",
+      "date": "2024-02-23T13:29:59Z",
+      "mime_type": "video/mp4",
+      "size": 2386057,
+      "dc_id": 4,
+      "attributes": [
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 3.5
+        },
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "Location iOS.mp4"
+        }
+      ]
+    },
+    {
+      "id": 5192708545690227864,
+      "access_hash": -8028844423580590076,
+      "file_reference": "006a63fced6fb70cf3baceeaf895915e1a91a92bb3",
+      "date": "2024-03-25T19:19:30Z",
+      "mime_type": "video/mp4",
+      "size": 1290458,
+      "dc_id": 2,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5774125879231779847,
+      "access_hash": -8802486071776957428,
+      "file_reference": "006a63fcede3c20a944c185907ec3cc970daed03b2",
+      "date": "2024-03-27T13:48:46Z",
+      "mime_type": "video/mp4",
+      "size": 4697909,
+      "dc_id": 4,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "Links To Chat Screen iOS.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 6023877604723921692,
+      "access_hash": -3750282180869806864,
+      "file_reference": "006a63fced8c8f3ea1f3dc4fe0792e2658e0961bf7",
+      "date": "2024-06-19T13:43:22Z",
+      "mime_type": "video/mp4",
+      "size": 4508119,
+      "dc_id": 4,
+      "attributes": [
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 1178,
+          "h": 1752,
+          "duration": 18
+        },
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "MessageEffects Premium iOS.mp4"
+        }
+      ]
+    },
+    {
+      "id": 5406687943840526318,
+      "access_hash": 4104594034302215019,
+      "file_reference": "006a63fcedf1d4e55ddabc0a76775e983914d89a5a",
+      "date": "2025-06-29T10:04:07Z",
+      "mime_type": "video/mp4",
+      "size": 3429643,
+      "dc_id": 2,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS Checklist.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5296389378338227186,
+      "access_hash": 1697843614877781095,
+      "file_reference": "006a63fced99dbbd99deffd7ef7c20737ca67bd6e7",
+      "date": "2025-12-03T09:17:00Z",
+      "mime_type": "video/mp4",
+      "size": 9569301,
+      "dc_id": 2,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS Gifts Demo.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5247118814893611024,
+      "access_hash": 3808932748574873281,
+      "file_reference": "006a63fced4ef3bad62ef0aae38c1bdc604e23e4a4",
+      "date": "2026-02-21T17:36:51Z",
+      "mime_type": "video/mp4",
+      "size": 2903745,
+      "dc_id": 2,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS_DS.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5343531390350693274,
+      "access_hash": 460862845099874954,
+      "file_reference": "006a63fcedaab4e3e8fdcb336d59e0d3cadd297462",
+      "date": "2026-03-25T23:35:51Z",
+      "mime_type": "video/mp4",
+      "size": 3964437,
+      "dc_id": 2,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS AI Tools.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    },
+    {
+      "id": 5350770836900977377,
+      "access_hash": -5669235244976671378,
+      "file_reference": "006a63fcede9dc77bdd21b607bbd9565042ffc3b61",
+      "date": "2026-07-03T12:57:12Z",
+      "mime_type": "video/mp4",
+      "size": 4234861,
+      "dc_id": 2,
+      "attributes": [
+        {
+          "_": "DocumentAttributeFilename",
+          "file_name": "iOS_TextEditor.mp4"
+        },
+        {
+          "_": "DocumentAttributeVideo",
+          "w": 720,
+          "h": 1070,
+          "duration": 5,
+          "round_message": false,
+          "supports_streaming": true
+        },
+        {
+          "_": "DocumentAttributeAnimated"
+        }
+      ]
+    }
+  ],
+  "period_options": [
+    {
+      "months": 12,
+      "amount": 2899,
+      "currency": "EUR"
+    },
+    {
+      "months": 1,
+      "amount": 399,
+      "currency": "EUR"
+    }
+  ]
+}
