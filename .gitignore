@@ -1,3 +1,12 @@
 tmp/
 bin/
 .env
+.env.*
+!.env.example
+*.session
+*.session.qr.png
+*.pem
+*.key
+/secrets/
+/backup/
+/backups/
