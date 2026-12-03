@@ -52,6 +52,7 @@ import (
 	messageapp "telesrv/internal/app/messages"
 	moderationapp "telesrv/internal/app/moderation"
 	nameauctionapp "telesrv/internal/app/nameauction"
+	onrampapp "telesrv/internal/app/onramp"
 	passkeyapp "telesrv/internal/app/passkey"
 	paymentproviders "telesrv/internal/app/paymentproviders"
 	phoneapp "telesrv/internal/app/phone"
@@ -1646,8 +1647,8 @@ func run(logger *zap.Logger, opts runOptions) error {
 		Retention:         cfg.PaymentIntentRetention,
 		Logger:            logger.Named("payment-providers"),
 	})
-	paymentProviderService.SetSettler(paymentIntentSettler{stars: starsService, premium: premiumService, now: time.Now})
-	go paymentProviderService.RunReconciler(ctx, cfg.PaymentReconcileInterval)
+	intentSettler := &paymentIntentSettler{stars: starsService, premium: premiumService, now: time.Now}
+	paymentProviderService.SetSettler(intentSettler)
 	starGiftStore := postgres.NewStarGiftStore(pool)
 	starGiftUpgradeStore := postgres.NewStarGiftUpgradeStore(pool, messageStore, postgres.WithStarGiftLifecyclePolicy(domain.StarGiftLifecyclePolicy{
 		TransferStars: cfg.StarGiftTransferStars, DropOriginalDetailsStars: cfg.StarGiftDropOriginalDetailsStars,
@@ -1686,6 +1687,11 @@ func run(logger *zap.Logger, opts runOptions) error {
 		starGiftOptions = append(starGiftOptions, starGiftWithdrawalOption)
 	}
 	giftsService := stargifts.NewService(starGiftStore, blobBackend, cfg.DC, starGiftOptions...)
+	// The wallet-topup settler credits the internal TON wallet; the gifts service
+	// is built after the payment service, so bind it here — before the reconciler
+	// goroutine starts, which reads this field.
+	intentSettler.wallet = giftsService
+	go paymentProviderService.RunReconciler(ctx, cfg.PaymentReconcileInterval)
 	var customFragmentService *customfragment.Service
 	if cfg.CustomFragmentEnabled {
 		customFragmentService, err = customfragment.New(customfragment.Config{
@@ -2107,7 +2113,24 @@ func run(logger *zap.Logger, opts runOptions) error {
 		tonConnectBridge    http.Handler
 		walletStreamHandler http.Handler
 		chainTransactions   storepkg.WalletChainTransactionStore
+		giftMarket          ton.GiftMarketChain
+		onrampService       rpc.OnrampService
 	)
+	// Wallet on-ramp: the RPC surface is served from the configured gateways.
+	// createOnrampSession opens a wallet_topup payment intent through the
+	// paymentproviders stack, and the payment reconciler credits the internal
+	// ledger, so the credited amount is always derived from the charge. The
+	// credit is a ledger write, so it is only meaningful while the wallet reads
+	// its balance from that ledger; in TON chain-balance mode the credit would be
+	// invisible, so the surface is gated off there.
+	if len(cfg.OnrampProviders) > 0 {
+		if cfg.TONEnabled {
+			logger.Warn("wallet onramp disabled: TON_ENABLED serves the wallet balance from the chain, so an internal ledger top-up would be invisible")
+		} else {
+			onrampService = onrampapp.New(onrampProvidersFromConfig(cfg.OnrampProviders))
+			logger.Info("wallet onramp enabled", zap.Int("providers", len(cfg.OnrampProviders)))
+		}
+	}
 	if cfg.WalletStateDir != "" {
 		walletStore, err := walletapp.NewFileStore(cfg.WalletStateDir)
 		if err != nil {
@@ -2171,6 +2194,15 @@ func run(logger *zap.Logger, opts runOptions) error {
 			chainService, err := walletapp.NewChainService(chain, walletKeys, walletStore, cfg.TON.Gas, cfg.TON.Network)
 			if err != nil {
 				return fmt.Errorf("configure ton chain service: %w", err)
+			}
+			// The Layer 234 on-chain gift marketplace is enabled only when its
+			// contract is configured; otherwise the methods fail closed.
+			if market, ok := chain.(ton.GiftMarketConfigurer); ok && cfg.TON.GiftMarketAddress != "" {
+				market.SetGiftMarketAddress(cfg.TON.GiftMarketAddress)
+				logger.Info("ton gift marketplace enabled", zap.String("address", cfg.TON.GiftMarketAddress))
+			}
+			if gm, ok := chain.(ton.GiftMarketChain); ok {
+				giftMarket = gm
 			}
 			walletBalance = walletapp.TONChainBalanceSource(chain, walletStore.WalletLinks)
 			chainAccountBalance := func(ctx context.Context, address string) (int64, error) {
@@ -2316,6 +2348,8 @@ func run(logger *zap.Logger, opts runOptions) error {
 		Wallet:                       walletService,
 		TonConnect:                   tonConnectService,
 		ChainTransactions:            chainTransactions,
+		GiftMarket:                   giftMarket,
+		Onramp:                       onrampService,
 		MainTabs:                     postgres.NewPeerMainTabStore(pool),
 		Passkey:                      passkeyService,
 		Themes:                       themeService,

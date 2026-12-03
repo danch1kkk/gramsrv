@@ -12,6 +12,7 @@ import (
 	"telesrv/internal/geoip"
 	"telesrv/internal/sfu"
 	"telesrv/internal/store"
+	"telesrv/internal/ton"
 	"telesrv/internal/turnsrv"
 	"telesrv/internal/updatecdn"
 )
@@ -1283,6 +1284,14 @@ type Deps struct {
 	// already holds (random_id, message hash). Nil makes getTransactionsByIDs /
 	// getTransactionsByMsgHash answer an empty set.
 	ChainTransactions store.WalletChainTransactionStore
+	// GiftMarket is the Layer 234 collectible-gift marketplace contract. When nil
+	// (no real chain / no marketplace configured) the on-chain gift methods keep
+	// failing closed with STARGIFT_ONCHAIN_UNAVAILABLE.
+	GiftMarket ton.GiftMarketChain
+	// Onramp is the wallet on-ramp (app/onramp): buying crypto into the wallet
+	// through an external fiat/crypto gateway. Nil keeps the
+	// payments.getOnramp*/createOnrampSession methods fail-closed.
+	Onramp OnrampService
 	// MainTabs stores account/channel setMainProfileTab; nil keeps the default tab.
 	MainTabs MainTabStore
 	Passkey  PasskeyService
@@ -1405,6 +1414,20 @@ type StarsService interface {
 	ListTransactions(ctx context.Context, userID int64, query domain.StarsTransactionQuery) (domain.StarsTransactionPage, error)
 }
 
+// OnrampService abstracts the wallet on-ramp (app/onramp): the configured
+// fiat/crypto gateway metadata and the server-side TON price that sizes a
+// wallet top-up. The wallet_topup payment intent itself is opened through
+// PaymentProvidersService, so the credited amount is derived from the charge.
+type OnrampService interface {
+	Available() bool
+	Providers() []domain.OnrampProvider
+	Availability() domain.OnrampAvailability
+	BaseCurrencies(provider, cryptoCurrency string) ([]string, error)
+	Limits(provider, cryptoCurrency, baseCurrency, paymentMethod string) (domain.OnrampLimits, bool, error)
+	Quote(req domain.OnrampQuoteRequest) (domain.OnrampQuote, bool, error)
+	WalletTopupPrice(provider string) (rate int64, currency string, ok bool)
+}
+
 // WalletService abstracts the Layer 230 in-app TON wallet (app/wallet): ownership
 // challenge, the binding between an account and a TON address, and (optionally)
 // forwarding to a third-party provider. When nil (wallet catalog not configured),
@@ -1419,6 +1442,9 @@ type WalletService interface {
 	GetProofChallenge(ctx context.Context, userID int64, authKeyID [8]byte) (domain.WalletChallenge, error)
 	// Links returns the given accounts' verified TON address bindings (read-only, does not create).
 	Links(ctx context.Context, userIDs []int64) ([]domain.WalletLink, error)
+	// UserByAddress maps a verified TON address back to its account, so the server
+	// can address an on-chain counterparty (a collectible gift's seller).
+	UserByAddress(ctx context.Context, address string) (int64, bool, error)
 	// State returns the account's current wallet binding and local ledger balance;
 	// ok=false when no wallet is bound, and the caller should return walletStateEmpty
 	// rather than fabricating an address.
