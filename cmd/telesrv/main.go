@@ -1237,6 +1237,7 @@ func run(logger *zap.Logger, opts runOptions) error {
 	inlineRegistryStore := redisstore.NewInlineRegistryStore(rdb)
 	widgetStore := postgres.NewWidgetStore(pool)
 	widgetQueryStore := redisstore.NewWidgetQueryStore(rdb)
+	feedStore := postgres.NewFeedStore(pool)
 	// Device push tokens are stored only when push is enabled, so a deployment
 	// that never opts in keeps the registerDevice no-op behaviour.
 	var pushTokenStore storepkg.PushTokenStore
@@ -1622,18 +1623,27 @@ func run(logger *zap.Logger, opts runOptions) error {
 		logger.Info("payment providers listed without complete credentials",
 			zap.Strings("providers", paymentProvidersSkipped))
 	}
-	// A RUB-invoicing gateway must convert the USD catalog, so the rate is
-	// required rather than silently defaulting to a made-up number.
+	// A non-USD gateway must convert the USD catalog, so its rate is required
+	// rather than silently defaulting to a made-up number.
 	for _, provider := range paymentProviders {
-		// convertMinorUnits only understands USD and RUB; reject anything else at
+		// convertMinorUnits understands USD, RUB and EUR; reject anything else at
 		// startup rather than serving an empty catalog and failing checkout.
 		switch strings.ToUpper(provider.Currency()) {
-		case "USD", "RUB":
+		case "USD":
+		case "RUB":
+			if cfg.PaymentUSDToRUB <= 0 {
+				return fmt.Errorf("TELESRV_PAYMENT_USD_RUB_RATE is required to price the %s gateway (invoices in RUB)", provider.ID())
+			}
+		case "EUR":
+			if cfg.PaymentUSDToEUR <= 0 {
+				return fmt.Errorf("TELESRV_PAYMENT_USD_EUR_RATE is required to price the %s gateway (invoices in EUR)", provider.ID())
+			}
+		case "CNY":
+			if cfg.PaymentUSDToCNY <= 0 {
+				return fmt.Errorf("TELESRV_PAYMENT_USD_CNY_RATE is required to price the %s gateway (invoices in CNY)", provider.ID())
+			}
 		default:
-			return fmt.Errorf("payment provider %s invoices in unsupported currency %s (only USD and RUB are supported)", provider.ID(), provider.Currency())
-		}
-		if !strings.EqualFold(provider.Currency(), "USD") && cfg.PaymentUSDToRUB <= 0 {
-			return fmt.Errorf("TELESRV_PAYMENT_USD_RUB_RATE is required to price the %s gateway (invoices in %s)", provider.ID(), provider.Currency())
+			return fmt.Errorf("payment provider %s invoices in unsupported currency %s (only USD, RUB, EUR and CNY are supported)", provider.ID(), provider.Currency())
 		}
 	}
 	paymentProviderService := paymentproviders.NewService(paymentproviders.Config{
@@ -1642,6 +1652,8 @@ func run(logger *zap.Logger, opts runOptions) error {
 		PublicBaseURL:     cfg.PublicBaseURL,
 		TopupTiers:        cfg.StarsTopupTiers,
 		USDToRUB:          cfg.PaymentUSDToRUB,
+		USDToEUR:          cfg.PaymentUSDToEUR,
+		USDToCNY:          cfg.PaymentUSDToCNY,
 		IntentTTL:         cfg.PaymentIntentTTL,
 		SettleMaxAttempts: cfg.PaymentReconcileAttempts,
 		Retention:         cfg.PaymentIntentRetention,
@@ -2131,6 +2143,7 @@ func run(logger *zap.Logger, opts runOptions) error {
 			logger.Info("wallet onramp enabled", zap.Int("providers", len(cfg.OnrampProviders)))
 		}
 	}
+	chainTransactions = postgres.NewWalletChainTransactionStore(pool)
 	if cfg.WalletStateDir != "" {
 		walletStore, err := walletapp.NewFileStore(cfg.WalletStateDir)
 		if err != nil {
@@ -2159,6 +2172,7 @@ func run(logger *zap.Logger, opts runOptions) error {
 			walletapp.WithKeyCipher(walletKeys),
 			walletapp.WithBackupDC(cfg.DC),
 			walletapp.WithInternalTransfers(cfg.WalletInternalTransfers, postgres.NewWalletTransferStore(pool, messageStore, cfg.StarGiftTONStartingGrant)),
+			walletapp.WithStakingLedger(chainTransactions),
 		}
 		if cfg.TONEnabled {
 			var (
@@ -2204,6 +2218,16 @@ func run(logger *zap.Logger, opts runOptions) error {
 			if gm, ok := chain.(ton.GiftMarketChain); ok {
 				giftMarket = gm
 			}
+			// The Layer 236 staking family is enabled only when its pool contract
+			// is configured; otherwise the methods fail closed with
+			// STAKING_UNAVAILABLE.
+			if staking, ok := chain.(ton.StakingConfigurer); ok && cfg.TON.StakingPoolAddress != "" {
+				staking.SetStakingPoolAddress(cfg.TON.StakingPoolAddress)
+				logger.Info("ton staking pool enabled", zap.String("address", cfg.TON.StakingPoolAddress))
+			}
+			if staking, ok := chain.(ton.StakingBackend); ok && staking.StakingPoolAddress() != "" {
+				walletOpts = append(walletOpts, walletapp.WithStaking(staking))
+			}
 			walletBalance = walletapp.TONChainBalanceSource(chain, walletStore.WalletLinks)
 			chainAccountBalance := func(ctx context.Context, address string) (int64, error) {
 				account, err := chain.Account(ctx, address)
@@ -2230,7 +2254,6 @@ func run(logger *zap.Logger, opts runOptions) error {
 		)
 		tonConnectService = tonConnectSvc
 		tonConnectBridge = tonconnectapp.NewBridge(tonConnectSvc, logger.Named("tonconnect"))
-		chainTransactions = postgres.NewWalletChainTransactionStore(pool)
 		logger.Info("in-app TON wallet enabled",
 			zap.String("state_dir", cfg.WalletStateDir),
 			zap.Bool("ton_provider", walletProvider != nil),
@@ -2364,6 +2387,8 @@ func run(logger *zap.Logger, opts runOptions) error {
 		Inline:                       inlineRegistryStore,
 		Widgets:                      widgetStore,
 		WidgetQueries:                widgetQueryStore,
+		Feed:                         feedStore,
+		PeerSpam:                     postgres.NewPeerSpamStore(pool),
 		PushTokens:                   pushTokenStore,
 		Limiter:                      rateLimiter,
 	}, logger.Named("rpc"), clock.System)
