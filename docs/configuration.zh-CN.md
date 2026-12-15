@@ -107,6 +107,7 @@ live expanded buffer 释放后会归还进程内存，但不会返还该 frame �
 | `TELESRV_CUSTOM_FRAGMENT_PUBLIC_BASE_URL` | HTTP(S) URL / `TELESRV_PUBLIC_BASE_URL` | CustomFragment metadata、PNG 海报、原始 `.lottie.json` 和提取链接使用的公开根地址。若原生客户端会把路径识别成内部 app link，生产应使用独立 HTTPS 域名。 |
 | `TELESRV_CUSTOM_FRAGMENT_SIGNING_KEY_FILE` | path / `data/customfragment/mint-authority.key` | Ed25519 mint authority 密钥；禁止入库，重启间保持稳定。 |
 | `TELESRV_CUSTOM_FRAGMENT_GIFT_COLLECTION` | TON basechain address / 空 | CustomFragment 主网 collection 地址；启用功能时必填。 |
+| `TELESRV_CUSTOM_FRAGMENT_ABI` | `v1` / `v2` / `v1` | 已配置 collection 使用的铸造消息集。`v1` 为旧版 ABI（已部署的 collection）；`v2` 为 gramsrv 自有铸造 ABI，将签名绑定到 collection 地址。必须与已部署 collection 一致。 |
 | `TELESRV_TELEGRAM_LOGIN_ENABLE` | bool / `false` | 在 `TELESRV_PUBLIC_LINK_WEB_ADDR` 上挂载自建 Telegram Login/OIDC Provider；启用时必须同时配置该 listener 与下列全部密钥文件。 |
 | `TELESRV_TELEGRAM_LOGIN_ISSUER` | 绝对 origin URL / `TELESRV_PUBLIC_BASE_URL` | discovery 与 token 使用的精确公开 issuer；默认必须 HTTPS，禁止 path、credentials、query、fragment。开启下一项后可直接配置任意 HTTP 域名/IP。 |
 | `TELESRV_TELEGRAM_LOGIN_ALLOW_HTTP` | bool / `false` | 开启后允许任意合法 HTTP issuer、BotFather Web origin、redirect URI 和 native HTTP callback，不限制为 loopback，也不限制 IP 网段或端口。关闭时这些 Web URL 仍必须 HTTPS。 |
@@ -506,7 +507,7 @@ active key。不要手工编辑 manifest 或 PEM，不要在各实例上分别�
 |---|---|---|
 | `TELESRV_MAPBOX_TOKEN` | secret string / 空 | `upload.getWebFile` 地图缩略图使用的 Mapbox Static Images token；空值使用确定性占位图。 |
 | `TELESRV_MAPTILE_CACHE_DIR` | path / `data/maptiles` | 地图缩略图磁盘缓存，保证分片下载字节稳定并控制上游配额。 |
-| `TELESRV_GEOIP_ENDPOINTS` | list / 空 | 部署者主动启用的地理后端有序 failover 链，用于 `account.getAuthorizations` 和扫码登录确认所返回授权的国家/地区文案。每项必须含 `{ip}` 且使用 `http`/`https`。代码默认值和 `.env.example` 均为空：位置继续为 `Unknown`，不发 GeoIP 请求。启用会将会话 IP 发送给所选供应商，应先审查其隐私政策或使用自建代理。HTTP 前过滤私网、CGNAT、文档、基准测试、本地与保留地址，包含 IPv4-mapped 形式。可选地址：`https://api.ipapi.is/?q={ip}`、`https://reallyfreegeoip.org/json/{ip}`、`https://hackmyip.com/api/lookup?ip={ip}`、`https://get.geojs.io/v1/ip/geo/{ip}.json`、`https://api.internetdata.io/{ip}`。未识别的主机走通用 JSON 解析。 |
+| `TELESRV_GEOIP_ENDPOINTS` | list / 空 | 部署者主动启用的地理后端有序 failover 链，用于 `account.getAuthorizations` 和扫码登录确认所返回授权的国家/地区文案。每项必须含 `{ip}` 且使用 `http`/`https`。代码默认值和 `.env.example` 均为空：位置继续为 `Unknown`，不发 GeoIP 请求。启用会将会话 IP 发送给所选供应商，应先审查其隐私政策或使用自建代理。HTTP 前过滤私网、CGNAT、文档、基准测试、本地与保留地址，包含 IPv4-mapped 形式。可选地址：`https://api.ipapi.is/?q={ip}`、`https://reallyfreegeoip.org/json/{ip}`、`https://hackmyip.com/api/lookup?ip={ip}`、`https://get.geojs.io/v1/ip/geo/{ip}.json`、`https://api.internetdata.io/{ip}`、`https://api.ip2location.io/?ip={ip}`（不带 Key 每天可查询 1,000 次，由美国东部节点提供；使用免费 Key 并追加 &key=... 时为每月 50,000 次；不带 Key 使用和 Free 方案需要注明出处："[产品名称] uses IP2Location.io IP geolocation web service"）。未识别的主机走通用 JSON 解析。 |
 | `TELESRV_GEOIP_TIMEOUT` | duration / `2s` | 单个地理后端的单次请求超时；必须为正数且不超过 `10s`。 |
 | `TELESRV_GEOIP_CONCURRENCY` | int / `4` | 单批会话列表解析在所有后端上的在途请求总数上限；必须为 `1..32`。 |
 | `TELESRV_GEOIP_CACHE_TTL` | duration / `24h` | 解析成功地址的缓存有效期（不论由哪个后端解析）；必须为正数且长于负缓存 TTL。 |

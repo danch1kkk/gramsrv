@@ -2,6 +2,7 @@ package rpc
 
 import (
 	"context"
+	"encoding/hex"
 	"errors"
 	"strings"
 	"time"
@@ -690,8 +691,9 @@ func (r *Router) onAccountGetAuthorizations(ctx context.Context) (*tg.AccountAut
 	out := &tg.AccountAuthorizations{Authorizations: make([]tg.Authorization, 0, len(items))}
 	locations := r.resolveAuthorizationLocations(ctx, items)
 	now := int(r.clock.Now().Unix())
+	simBindAuthKey := r.simBindPrimaryAuthKey(ctx, userID)
 	for _, item := range items {
-		out.Authorizations = append(out.Authorizations, r.tgAuthorization(locations[item.IP], item, authKeyID, now))
+		out.Authorizations = append(out.Authorizations, r.tgAuthorization(locations[item.IP], item, authKeyID, now, simBindAuthKey))
 	}
 	return out, nil
 }
@@ -1918,7 +1920,11 @@ func (r *Router) domainUserEmojiStatus(ctx context.Context, userID int64, input 
 			return domain.UserEmojiStatus{}, internalErr()
 		}
 		owner := domain.Peer{Type: domain.PeerTypeUser, ID: userID}
-		if !found || gift.Owner != owner || gift.Burned || gift.OwnerAddress != "" {
+		localWalletOwned, err := r.ownsLocalWalletStatusGift(ctx, userID, gift)
+		if err != nil {
+			return domain.UserEmojiStatus{}, internalErr()
+		}
+		if !found || gift.Burned || (!localWalletOwned && (gift.Owner != owner || gift.OwnerAddress != "")) {
 			return domain.UserEmojiStatus{}, tgerr400("COLLECTIBLE_INVALID")
 		}
 		collectible, valid := domain.CollectibleEmojiStatus(gift)
@@ -1939,9 +1945,6 @@ func (r *Router) domainUserEmojiStatus(ctx context.Context, userID int64, input 
 }
 
 // onAccountUpdateColor persists the current user's message accent or profile-page background color.
-// An ordinary peerColor can be cleared (color flag absent) or explicitly set to color=0; collectible
-// colors depend on the gift asset model and are rejected at this stage as an out-of-scope capability
-// and recorded in the compatibility matrix.
 func (r *Router) onAccountUpdateColor(ctx context.Context, req *tg.AccountUpdateColorRequest) (bool, error) {
 	if req == nil {
 		return false, inputConstructorInvalidErr()
@@ -1950,7 +1953,7 @@ func (r *Router) onAccountUpdateColor(ctx context.Context, req *tg.AccountUpdate
 	if err != nil {
 		return false, internalErr()
 	}
-	color, err := domainPeerColorFromAccountUpdate(req)
+	color, err := r.resolveAccountColor(ctx, userID, req)
 	if err != nil {
 		return false, err
 	}
@@ -1971,6 +1974,33 @@ func (r *Router) onAccountUpdateColor(ctx context.Context, req *tg.AccountUpdate
 	return true, nil
 }
 
+func (r *Router) resolveAccountColor(ctx context.Context, userID int64, req *tg.AccountUpdateColorRequest) (domain.PeerColor, error) {
+	input, _ := req.GetColor()
+	selected, ok := input.(*tg.InputPeerColorCollectible)
+	if !ok {
+		return domainPeerColorFromAccountUpdate(req)
+	}
+	if req.GetForProfile() || selected.CollectibleID <= 0 || r.deps.Gifts == nil {
+		return domain.PeerColor{}, colorInvalidErr()
+	}
+	gift, found, err := r.deps.Gifts.UniqueByID(ctx, selected.CollectibleID)
+	if err != nil {
+		return domain.PeerColor{}, internalErr()
+	}
+	owner := domain.Peer{Type: domain.PeerTypeUser, ID: userID}
+	if !found || (gift.OwnerAddress == "" && gift.Owner != owner) || (gift.OwnerAddress != "" && gift.Host != owner) {
+		return domain.PeerColor{}, colorInvalidErr()
+	}
+	saved, found, err := r.deps.Gifts.GiftByID(ctx, gift.GiftID)
+	if err != nil {
+		return domain.PeerColor{}, internalErr()
+	}
+	palette := domain.GiftPeerColor(gift)
+	if !found || !saved.PeerColorAvailable || !palette.Valid() {
+		return domain.PeerColor{}, colorInvalidErr()
+	}
+	return domain.PeerColor{Collectible: palette}, nil
+}
 func domainPeerColorFromAccountUpdate(req *tg.AccountUpdateColorRequest) (domain.PeerColor, error) {
 	input, ok := req.GetColor()
 	if !ok {
@@ -2155,7 +2185,7 @@ func (r *Router) resolveAuthorizationLocations(ctx context.Context, items []doma
 
 // tgAuthorization converts a persisted authorization into a TL authorization. loc is batch-resolved
 // in advance by the caller, and degrades to the zero value -> Unknown when unavailable.
-func (r *Router) tgAuthorization(loc geoip.Location, a domain.Authorization, currentAuthKeyID [8]byte, now int) tg.Authorization {
+func (r *Router) tgAuthorization(loc geoip.Location, a domain.Authorization, currentAuthKeyID [8]byte, now int, simBindAuthKey string) tg.Authorization {
 	created := int(a.CreatedAt.Unix())
 	if created == 0 {
 		created = now
@@ -2164,7 +2194,7 @@ func (r *Router) tgAuthorization(loc geoip.Location, a domain.Authorization, cur
 	if active == 0 {
 		active = created
 	}
-	return tg.Authorization{
+	out := tg.Authorization{
 		Current:         a.AuthKeyID == currentAuthKeyID,
 		OfficialApp:     true,
 		PasswordPending: a.PasswordPending,
@@ -2181,6 +2211,36 @@ func (r *Router) tgAuthorization(loc geoip.Location, a domain.Authorization, cur
 		Country:         authorizationLocationText(loc.Country),
 		Region:          authorizationLocationText(loc.Region),
 	}
+	// sim_bind_primary (Layer 237) marks the session that bound the account's
+	// primary SIM. Historical profiles drop the optional flag.
+	if simBindAuthKey != "" && hex.EncodeToString(a.AuthKeyID[:]) == simBindAuthKey {
+		out.SetSimBindPrimary(true)
+	}
+	return out
+}
+
+// simBindPrimaryAuthKey returns the hex auth-key id of the session that bound the
+// account's primary SIM, or "" when unbound. It is empty without a SIM-bind
+// service, when the state is unavailable, or once the binding is weak (a reported
+// SIM change means the recorded session no longer holds a trusted primary bind).
+func (r *Router) simBindPrimaryAuthKey(ctx context.Context, userID int64) string {
+	if r.deps.SIMBind == nil || !r.deps.SIMBind.ProjectPrimary() {
+		// The projection is opt-in; without it the stored bind is never advertised,
+		// so disabling TELESRV_SIM_BIND_PROJECT_PRIMARY stops the flag immediately.
+		return ""
+	}
+	state, err := r.deps.SIMBind.GetState(ctx, userID)
+	if err != nil {
+		// Fail closed: without the state we cannot assert the primary flag, so it
+		// is dropped for this response (logged so the failure is observable).
+		r.log.Warn("load sim-bind state for authorization projection failed",
+			zap.Int64("user_id", userID), zap.Error(err))
+		return ""
+	}
+	if !state.Bound || !state.Primary || state.Weak {
+		return ""
+	}
+	return state.PrimaryAuthKey
 }
 
 // authorizationLocationText collapses empty values into the placeholder text. Upstream returns an

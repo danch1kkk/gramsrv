@@ -15,6 +15,7 @@ import (
 
 	"telesrv/internal/domain"
 	"telesrv/internal/store"
+	"unicode/utf8"
 )
 
 func TestAnswerWebAppQueryParsesArticleAndCallsService(t *testing.T) {
@@ -1444,8 +1445,12 @@ type apiResponse struct {
 }
 
 type fakeBotAPIBots struct {
-	profile  domain.BotProfile
-	commands []domain.BotCommand
+	profile     domain.BotProfile
+	commands    []domain.BotCommand
+	adminRights map[bool]domain.ChannelAdminRights
+	name        string
+	about       string
+	description string
 }
 
 func (f *fakeBotAPIBots) BotInfo(context.Context, int64) (domain.BotProfile, bool, error) {
@@ -1471,6 +1476,43 @@ func (f *fakeBotAPIBots) GetBotMenuButton(context.Context, int64) (domain.BotMen
 
 func (f *fakeBotAPIBots) BotEmojiStatusPermission(context.Context, int64, int64) (bool, error) {
 	return true, nil
+}
+
+func (f *fakeBotAPIBots) SetBotDefaultAdminRights(_ context.Context, _ int64, forChannels bool, rights domain.ChannelAdminRights) error {
+	if f.adminRights == nil {
+		f.adminRights = map[bool]domain.ChannelAdminRights{}
+	}
+	f.adminRights[forChannels] = rights
+	return nil
+}
+
+func (f *fakeBotAPIBots) GetBotDefaultAdminRights(_ context.Context, _ int64, forChannels bool) (domain.ChannelAdminRights, bool, error) {
+	rights, ok := f.adminRights[forChannels]
+	return rights, ok, nil
+}
+
+func (f *fakeBotAPIBots) GetBotInfo(context.Context, int64) (string, string, string, error) {
+	return f.name, f.about, f.description, nil
+}
+
+func (f *fakeBotAPIBots) SetBotInfo(_ context.Context, _ int64, upd domain.BotInfoUpdate) (int, error) {
+	if upd.SetName {
+		upd.Name = strings.TrimSpace(upd.Name)
+		if upd.Name == "" || utf8.RuneCountInString(upd.Name) > domain.MaxBotNameLength {
+			return 0, domain.ErrBotInfoInvalid
+		}
+		f.name = upd.Name
+	}
+	if upd.SetAbout {
+		f.about = upd.About
+	}
+	if upd.SetDescription {
+		if utf8.RuneCountInString(upd.Description) > domain.MaxBotDescriptionLen {
+			return 0, domain.ErrBotInfoInvalid
+		}
+		f.description = upd.Description
+	}
+	return 1, nil
 }
 
 type fakeWebAppService struct {

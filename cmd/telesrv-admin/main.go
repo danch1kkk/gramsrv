@@ -125,6 +125,19 @@ type uiConfig struct {
 	// dialed from 127.0.0.1 by the Services status page to report whether the
 	// core server is up.
 	ServerPort int
+	// ConfigMode is TELESRV_CONFIG_MODE. In production the .env editor is hidden
+	// and its endpoints refuse (docs/configuration-center.md §4.1).
+	ConfigMode string
+	// Vault bootstrap settings for the Configuration Center's secret store
+	// (internal/vault). Read from the same config sources as everything else.
+	VaultAddr       string
+	VaultRole       string
+	VaultNamespace  string
+	VaultCACert     string
+	VaultAuthMount  string
+	VaultToken      string
+	VaultTokenFile  string
+	VaultSecretPath string
 }
 
 // loadConfig loads the .env config file and environment variables via
@@ -184,6 +197,15 @@ func loadConfig() (uiConfig, error) {
 		RedisPassword:              appCfg.RedisPassword,
 		RedisDB:                    appCfg.RedisDB,
 		ServerPort:                 serverPort,
+		ConfigMode:                 appCfg.ConfigMode,
+		VaultAddr:                  appCfg.VaultAddr,
+		VaultRole:                  appCfg.VaultRole,
+		VaultNamespace:             appCfg.VaultNamespace,
+		VaultCACert:                appCfg.VaultCACert,
+		VaultAuthMount:             appCfg.VaultAuthMount,
+		VaultToken:                 appCfg.VaultToken,
+		VaultTokenFile:             appCfg.VaultTokenFile,
+		VaultSecretPath:            appCfg.VaultSecretPath,
 	}, nil
 }
 

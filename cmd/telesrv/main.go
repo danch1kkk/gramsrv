@@ -24,6 +24,7 @@ import (
 	"github.com/iamxvbaba/td/clock"
 	"github.com/iamxvbaba/td/exchange"
 	"github.com/iamxvbaba/td/tg"
+	"github.com/xssnick/tonutils-go/tvm/cell"
 
 	adminapp "telesrv/internal/admin"
 	"telesrv/internal/adminapi"
@@ -61,6 +62,7 @@ import (
 	privacyapp "telesrv/internal/app/privacy"
 	ratingapp "telesrv/internal/app/rating"
 	secretchatapp "telesrv/internal/app/secretchat"
+	simbindapp "telesrv/internal/app/simbind"
 	"telesrv/internal/app/stargifts"
 	"telesrv/internal/app/stars"
 	storiesapp "telesrv/internal/app/stories"
@@ -96,6 +98,7 @@ import (
 	"telesrv/internal/seed/catalog"
 	freezeseed "telesrv/internal/seed/freeze"
 	"telesrv/internal/serverinfo"
+	"telesrv/internal/serverless"
 	"telesrv/internal/sfu"
 	"telesrv/internal/startinggrant"
 	storepkg "telesrv/internal/store"
@@ -112,7 +115,7 @@ import (
 )
 
 func main() {
-	logger, err := newLogger()
+	logger, level, err := newLogger()
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "init logger:", err)
 		os.Exit(1)
@@ -135,11 +138,28 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(2)
 	}
-	if err := run(logger, opts); err != nil {
+	if err := run(logger, level, opts); err != nil {
 		logger.Error("telesrv exiting", zap.Error(err))
 		_ = logger.Sync() // os.Exit skips defers; buffered writes need an explicit flush of the error log
 		os.Exit(1)
 	}
+}
+
+// auctionEscrowSender submits name-auction escrow bodies from the custody wallet
+// that owns the configured auction contract, through the wallet chain service.
+type auctionEscrowSender struct {
+	chain *walletapp.ChainService
+	owner int64
+}
+
+func (a auctionEscrowSender) SendAuctionBody(ctx context.Context, toAddress string, amountNanoton int64, body *cell.Cell) error {
+	if a.chain == nil {
+		return walletapp.ErrChainDisabled
+	}
+	_, err := a.chain.TransferBody(ctx, walletapp.ChainBodyTransferRequest{
+		FromUserID: a.owner, ToAddress: toAddress, AmountNanoton: amountNanoton, Body: body, Bounce: true,
+	})
+	return err
 }
 
 // runOptions carries process-level flags that override loaded config values.
@@ -213,23 +233,26 @@ func runEmbedded(args []string) error {
 //     contention in zap writes). Buffering batches writes, cutting lock hold time from
 //     "one system call per line" to "flush once per batch". FlushInterval controls the upper
 //     bound on log visibility latency.
-func newLogger() (*zap.Logger, error) {
+func newLogger() (*zap.Logger, zap.AtomicLevel, error) {
 	level := zapcore.InfoLevel
 	if v := strings.TrimSpace(os.Getenv("TELESRV_LOG_LEVEL")); v != "" {
 		if err := level.UnmarshalText([]byte(strings.ToLower(v))); err != nil {
-			return nil, fmt.Errorf("parse TELESRV_LOG_LEVEL %q: %w", v, err)
+			return nil, zap.AtomicLevel{}, fmt.Errorf("parse TELESRV_LOG_LEVEL %q: %w", v, err)
 		}
 	}
 	ws := &zapcore.BufferedWriteSyncer{
 		WS:            zapcore.AddSync(os.Stderr),
 		FlushInterval: 500 * time.Millisecond,
 	}
-	core := zapcore.NewCore(zapcore.NewConsoleEncoder(zap.NewDevelopmentEncoderConfig()), ws, level)
+	// An atomic level lets a Hot configuration change (TELESRV_LOG_LEVEL) take
+	// effect without a restart (see configreload.go).
+	atomic := zap.NewAtomicLevelAt(level)
+	core := zapcore.NewCore(zapcore.NewConsoleEncoder(zap.NewDevelopmentEncoderConfig()), ws, atomic)
 	return zap.New(core,
 		zap.AddCaller(),
 		zap.AddStacktrace(zapcore.ErrorLevel),
 		zap.ErrorOutput(zapcore.AddSync(os.Stderr)),
-	), nil
+	), atomic, nil
 }
 
 func localStarGiftWithdrawalOption(publicBaseURL, publicLinkWebAddr string, logger *zap.Logger) (stargifts.Option, error) {
@@ -736,13 +759,27 @@ func logConfigDrift(logger *zap.Logger) {
 	}
 }
 
-func run(logger *zap.Logger, opts runOptions) error {
+func run(logger *zap.Logger, level zap.AtomicLevel, opts runOptions) error {
 	cfg, err := config.Load()
 	if err != nil {
 		return fmt.Errorf("load config: %w", err)
 	}
 	if opts.customPath != "" {
 		cfg.CustomDir = opts.customPath
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	// Apply the persisted non-secret overrides (Configuration Center L1) so a
+	// Restart-class change saved in the UI takes effect on this start. The read
+	// is best-effort: on a fresh database the table may not exist yet, in which
+	// case there is nothing to apply.
+	if overrides := loadPersistedOverrides(ctx, cfg.PostgresDSN); len(overrides) > 0 {
+		merged, mergeErr := config.LoadWithOverrides(overrides)
+		if mergeErr != nil {
+			return fmt.Errorf("apply persisted configuration overrides: %w", mergeErr)
+		}
+		cfg = merged
+		logger.Info("applied persisted configuration overrides", zap.Int("count", len(overrides)))
 	}
 	logConfigDrift(logger)
 	if err := branding.Configure(cfg.Branding); err != nil {
@@ -812,8 +849,6 @@ func run(logger *zap.Logger, opts runOptions) error {
 		zap.Int64("rsa_fingerprint", fingerprint),
 	)
 
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer stop()
 	metricRegistry := obsmetrics.New()
 	metricRegistry.AddGaugeProvider(goRuntimeGaugeSamples)
 
@@ -854,6 +889,11 @@ func run(logger *zap.Logger, opts runOptions) error {
 		return fmt.Errorf("connect postgres: %w", err)
 	}
 	defer pool.Close()
+	// Configuration Center hot reload (docs/configuration-center.md): build the
+	// snapshot manager, register the log-level subscriber, and poll Postgres for
+	// new revisions so a Hot change takes effect without a restart. Non-secret
+	// overrides live in server_config; secrets go through Vault.
+	startConfigReloader(ctx, logger, cfg, level, postgres.NewServerConfigStore(pool, config.FeatureFor))
 	metricRegistry.AddGaugeProvider(func() []obsmetrics.GaugeSample {
 		stat := pool.Stat()
 		return []obsmetrics.GaugeSample{
@@ -1238,6 +1278,7 @@ func run(logger *zap.Logger, opts runOptions) error {
 	widgetStore := postgres.NewWidgetStore(pool)
 	widgetQueryStore := redisstore.NewWidgetQueryStore(rdb)
 	feedStore := postgres.NewFeedStore(pool)
+	simBindStore := postgres.NewSIMBindStore(pool)
 	// Device push tokens are stored only when push is enabled, so a deployment
 	// that never opts in keeps the registerDevice no-op behaviour.
 	var pushTokenStore storepkg.PushTokenStore
@@ -1431,7 +1472,17 @@ func run(logger *zap.Logger, opts runOptions) error {
 			account.WithLoginEmailVerification(codeStore, loginEmailSender, cfg.AuthCodeTTL, cfg.AuthCodeMaxAttempts, cfg.LoginEmailCodeLength))
 	}
 	accountService := account.NewService(passwordStore, accountOptions...)
-	botsService := botsapp.NewService(userStore, botStore, messageStore,
+	// The optional Telegram Serverless store is created here so BotFather can mint
+	// CLI access tokens; the management API reuses it later.
+	var serverlessStore serverless.Store
+	if cfg.ServerlessEnabled {
+		if cfg.ServerlessStore == "postgres" {
+			serverlessStore = serverless.NewPostgresStore(pool)
+		} else {
+			serverlessStore = serverless.NewMemoryStore()
+		}
+	}
+	botsOptions := []botsapp.Option{
 		botsapp.WithLogger(logger.Named("bots")),
 		botsapp.WithBlockChecker(contactStore),
 		botsapp.WithPublicChannelUsernameResolver(channelStore),
@@ -1443,7 +1494,12 @@ func run(logger *zap.Logger, opts runOptions) error {
 		botsapp.WithGramsrvOperatorBot(cfg.GramsrvBotChatIDs, adminService),
 		botsapp.WithDialogRateLimiter(rateLimiter, cfg.VerificationBotRateLimit, cfg.VerificationBotRateWindow),
 		botsapp.WithPublicBaseURL(cfg.PublicBaseURL),
-		botsapp.WithBotAPIURL(cfg.BotAPIPublicURL))
+		botsapp.WithBotAPIURL(cfg.BotAPIPublicURL),
+	}
+	if serverlessStore != nil {
+		botsOptions = append(botsOptions, botsapp.WithServerlessProvisioner(serverless.NewProvisioner(serverlessStore.RegisterApp)))
+	}
+	botsService := botsapp.NewService(userStore, botStore, messageStore, botsOptions...)
 	// The built-in ChatBot and StickersBot are seeded with the default product
 	// name in their bio (users.about) and description (bots.description). Align
 	// them with the active branding on startup so the seeded "telesrv" text is
@@ -1715,6 +1771,7 @@ func run(logger *zap.Logger, opts runOptions) error {
 			SubwalletID:         uint32(cfg.CustomFragmentSubwalletID),
 			AuthorizationTTL:    cfg.CustomFragmentAuthorizationTTL,
 			LiteserverConfigURL: cfg.CustomFragmentLiteserverConfigURL,
+			ABI:                 cfg.CustomFragmentABI,
 			Limiter:             rateLimiter,
 			APIRateLimit:        cfg.ClaimAPIRateLimit,
 			APIRateWindow:       cfg.ClaimAPIRateWindow,
@@ -1727,6 +1784,7 @@ func run(logger *zap.Logger, opts runOptions) error {
 			zap.String("collection", cfg.CustomFragmentGiftCollection),
 			zap.String("signing_public_key", customFragmentService.PublicKeyHex()))
 	}
+	starGiftClaimStore := postgres.NewStarGiftClaimStore(pool)
 	var giftClaimService *giftclaim.Service
 	var giftClaimTestService *giftclaim.Service
 	claimAPIRateLimit, claimAPIRateWindow := cfg.ClaimAPIRateLimit, cfg.ClaimAPIRateWindow
@@ -1763,7 +1821,7 @@ func run(logger *zap.Logger, opts runOptions) error {
 			Limiter:      rateLimiter,
 			APIRateLimit: claimAPIRateLimit, APIRateWindow: claimAPIRateWindow,
 			WithdrawRateLimit: claimWithdrawRateLimit, WithdrawRateWindow: claimWithdrawRateWindow,
-		}, postgres.NewStarGiftClaimStore(pool), claimVerifier, logger.Named("gift-claim"))
+		}, starGiftClaimStore, claimVerifier, logger.Named("gift-claim"))
 		if err != nil {
 			claimVerifier.Close()
 			return nil, fmt.Errorf("init %s gift claim Mini App: %w", cfg.BotHandle, err)
@@ -2121,12 +2179,18 @@ func run(logger *zap.Logger, opts runOptions) error {
 	// toncenter.* nor balance queries contact any external TON node.
 	var (
 		walletService       rpc.WalletService
+		localWalletCards    rpc.LocalWalletCardStore
 		tonConnectService   rpc.TonConnectService
 		tonConnectBridge    http.Handler
 		walletStreamHandler http.Handler
 		chainTransactions   storepkg.WalletChainTransactionStore
 		giftMarket          ton.GiftMarketChain
 		onrampService       rpc.OnrampService
+		// Hoisted so the name-auction escrow (built later, near the admin wiring)
+		// can reuse the live chain, the custody send path and the wallet bindings.
+		tonChain           ton.Chain
+		tonChainService    *walletapp.ChainService
+		walletAddrResolver func(context.Context, string) (int64, bool, error)
 	)
 	// Wallet on-ramp: the RPC surface is served from the configured gateways.
 	// createOnrampSession opens a wallet_topup payment intent through the
@@ -2164,6 +2228,10 @@ func run(logger *zap.Logger, opts runOptions) error {
 		if err := walletStore.ValidateKeyCipher(walletKeys); err != nil {
 			return fmt.Errorf("validate wallet custody keys: %w", err)
 		}
+		// Wallet bindings are available whenever the wallet store is, so the
+		// name-auction assigner can resolve a winner address even with the chain
+		// read-only. The escrow itself is wired only under cfg.TONEnabled.
+		walletAddrResolver = walletStore.WalletUserByAddress
 		// The balance source is the real chain when TON is enabled, and the
 		// local ledger otherwise. Either way the rest of the wallet is unchanged.
 		walletBalance := walletapp.TONLedgerBalanceSource(starGiftLifecycleStore.TonBalance)
@@ -2209,6 +2277,8 @@ func run(logger *zap.Logger, opts runOptions) error {
 			if err != nil {
 				return fmt.Errorf("configure ton chain service: %w", err)
 			}
+			tonChain = chain
+			tonChainService = chainService
 			// The Layer 234 on-chain gift marketplace is enabled only when its
 			// contract is configured; otherwise the methods fail closed.
 			if market, ok := chain.(ton.GiftMarketConfigurer); ok && cfg.TON.GiftMarketAddress != "" {
@@ -2228,6 +2298,12 @@ func run(logger *zap.Logger, opts runOptions) error {
 			if staking, ok := chain.(ton.StakingBackend); ok && staking.StakingPoolAddress() != "" {
 				walletOpts = append(walletOpts, walletapp.WithStaking(staking))
 			}
+			// The name-auction escrow contract is enabled only when its address is
+			// configured; otherwise auctions stay server-side bookkeeping.
+			if auction, ok := chain.(ton.AuctionV2Configurer); ok && cfg.TON.AuctionAddress != "" {
+				auction.SetAuctionAddress(cfg.TON.AuctionAddress)
+				logger.Info("ton name-auction contract configured", zap.String("address", cfg.TON.AuctionAddress))
+			}
 			walletBalance = walletapp.TONChainBalanceSource(chain, walletStore.WalletLinks)
 			chainAccountBalance := func(ctx context.Context, address string) (int64, error) {
 				account, err := chain.Account(ctx, address)
@@ -2242,8 +2318,16 @@ func run(logger *zap.Logger, opts runOptions) error {
 				walletapp.WithTransactionSource(walletapp.TONChainTransactionSource(chainHistory, walletStore.WalletLinks, chainAccountBalance)))
 		}
 		walletOpts = append([]walletapp.ServiceOption{walletapp.WithBalanceSource(walletBalance)}, walletOpts...)
+		if !cfg.TONEnabled {
+			walletOpts = append(walletOpts, walletapp.WithLinkCommit(userStore.CommitLocalWalletLink))
+		}
 		walletSvc := walletapp.NewService(walletStore, walletProvider, cfg.AdvertiseIP, walletOpts...)
 		walletService = walletSvc
+		if !cfg.TONEnabled {
+			localWalletCards = walletStore
+			userStore.SetLocalWalletLinks(walletStore.WalletLinks)
+			starGiftClaimStore.SetLocalWalletLinks(walletStore.WalletLinks)
+		}
 		if cfg.TONEnabled && strings.TrimSpace(cfg.PublicBaseURL) != "" {
 			walletStreamHandler = walletapp.NewStreamHandler(walletSvc, "/wallet/stream")
 		}
@@ -2320,6 +2404,7 @@ func run(logger *zap.Logger, opts runOptions) error {
 		Account:              accountService,
 		Privacy:              privacyService,
 		Help: help.NewService(helpStore, helpStore,
+			help.WithLogger(logger.Named("help")),
 			help.WithMapboxToken(cfg.MapboxToken),
 			help.WithPremiumBotUsername(cfg.PremiumBotUsername),
 			// The wallet requires an explicit state directory; an empty directory is how an
@@ -2327,6 +2412,7 @@ func run(logger *zap.Logger, opts runOptions) error {
 			// the wallet is unavailable rather than shown an entry that cannot work.
 			help.WithWalletAvailable(walletService != nil),
 			help.WithInternalWalletTransfers(cfg.WalletInternalTransfers),
+			help.WithNewsFeed(cfg.NewsFeed),
 			help.WithAccountFreezeProvider(adminService)),
 		AppUpdates:                   appUpdateResolver,
 		AccountFreeze:                userProjectionFacts,
@@ -2369,6 +2455,8 @@ func run(logger *zap.Logger, opts runOptions) error {
 		Gifts:                        giftsService,
 		PaymentProviders:             paymentProviderService,
 		Wallet:                       walletService,
+		LocalWalletCardGifts:         postgres.NewStarGiftClaimStore(pool),
+		LocalWalletCards:             localWalletCards,
 		TonConnect:                   tonConnectService,
 		ChainTransactions:            chainTransactions,
 		GiftMarket:                   giftMarket,
@@ -2388,9 +2476,33 @@ func run(logger *zap.Logger, opts runOptions) error {
 		Widgets:                      widgetStore,
 		WidgetQueries:                widgetQueryStore,
 		Feed:                         feedStore,
+		NewsFeed:                     cfg.NewsFeed,
 		PeerSpam:                     postgres.NewPeerSpamStore(pool),
-		PushTokens:                   pushTokenStore,
-		Limiter:                      rateLimiter,
+		SIMBind: func() rpc.SIMBindService {
+			// Off unless an operator explicitly opts in (TELESRV_SIM_BIND_ENABLE):
+			// the bind verifies the deployment's fixed development code, which is
+			// only actually delivered in development mode, so in any other mode (or
+			// without the opt-in) the family fails closed with
+			// SIM_BIND_UNAVAILABLE rather than returning an undelivered code.
+			if !cfg.SIMBind || cfg.PhoneCodeDeliveryProvider != "development" {
+				return nil
+			}
+			svc := simbindapp.New(simbindapp.Config{
+				Store: simBindStore,
+				Code:  cfg.DevAuthCode,
+				Clock: time.Now,
+				// authorization.sim_bind_primary is only projected with an explicit
+				// opt-in; the development code is not a real verification channel.
+				ProjectPrimary: cfg.SIMBindProjectPrimary,
+				Logger:         logger.Named("simbind"),
+			})
+			if svc == nil {
+				return nil
+			}
+			return svc
+		}(),
+		PushTokens: pushTokenStore,
+		Limiter:    rateLimiter,
 	}, logger.Named("rpc"), clock.System)
 	readModelListener := postgres.NewReadModelChangeListener(cfg.PostgresDSN, postgres.ReadModelCacheSet{
 		ReadModelVersions:   readModelVersionStore,
@@ -2420,6 +2532,53 @@ func run(logger *zap.Logger, opts runOptions) error {
 	}, logger.Named("store").Named("read-model-listener"))
 	go readModelListener.Run(ctx)
 	activeSessions.SetLifecycleObserver(router)
+	// Collectible name auctions. The on-chain escrow is wired only when the
+	// contract and the custody wallet that owns it are both configured; otherwise
+	// the auction stays server-side bookkeeping (the Assigner still hands a
+	// settled name to the winner when a wallet binding resolves it).
+	var auctionEscrow *nameauctionapp.Escrow
+	if tonChain != nil && tonChainService != nil && cfg.TON.AuctionAddress != "" && cfg.TONAuctionOwnerUserID > 0 {
+		if backend, ok := tonChain.(ton.AuctionV2Backend); ok {
+			ownerAddr, bound, aerr := tonChainService.CustodyAddress(ctx, cfg.TONAuctionOwnerUserID)
+			switch {
+			case aerr != nil:
+				logger.Warn("name-auction escrow not enabled: cannot derive the owner wallet address", zap.Error(aerr))
+			case !bound:
+				logger.Warn("name-auction escrow not enabled: TELESRV_TON_AUCTION_OWNER_USER_ID has no custodial wallet",
+					zap.Int64("owner_user_id", cfg.TONAuctionOwnerUserID))
+			default:
+				auctionEscrow = nameauctionapp.NewEscrow(backend,
+					auctionEscrowSender{chain: tonChainService, owner: cfg.TONAuctionOwnerUserID},
+					ownerAddr, cfg.TON.AuctionOpenValueNanoton)
+				logger.Info("name-auction on-chain escrow enabled",
+					zap.String("address", cfg.TON.AuctionAddress), zap.Int64("owner_user_id", cfg.TONAuctionOwnerUserID))
+			}
+		}
+	}
+	// Build the assigner from whatever registries are wired; a phone-only or
+	// username-only deployment still gets one.
+	var (
+		usernameRegistry nameauctionapp.UsernameRegistry
+		phoneRegistry    nameauctionapp.PhoneRegistry
+	)
+	if usernamesService != nil {
+		usernameRegistry = usernamesService
+	}
+	if collectiblePhoneStore != nil {
+		phoneRegistry = collectiblePhoneStore
+	}
+	var nameAuctionAssigner nameauctionapp.Assigner
+	if walletAddrResolver != nil && (usernameRegistry != nil || phoneRegistry != nil) {
+		nameAuctionAssigner = nameauctionapp.NewRegistryAssigner(walletAddrResolver, usernameRegistry, phoneRegistry, "name-auction")
+	}
+	nameAuctionService := nameauctionapp.NewService(
+		nameauctionapp.WithStore(postgres.NewNameAuctionStore(pool)),
+		nameauctionapp.WithAssigner(nameAuctionAssigner),
+		nameauctionapp.WithEscrow(auctionEscrow),
+	)
+	if auctionEscrow != nil && auctionEscrow.Configured() {
+		go nameauctionapp.NewReconciler(nameAuctionService, 0, 0, logger.Named("nameauction").Named("reconcile")).Run(ctx)
+	}
 	adminService.Configure(adminapp.Dependencies{
 		Auth:                    authService,
 		Revoker:                 router,
@@ -2449,13 +2608,13 @@ func run(logger *zap.Logger, opts runOptions) error {
 		GifCatalog:              filesService,
 		Moderation:              moderationService,
 		Usernames:               usernamesService,
-		NameAuctions:            nameauctionapp.NewService(nameauctionapp.WithStore(postgres.NewNameAuctionStore(pool))),
+		NameAuctions:            nameAuctionService,
 		CollectiblePhones:       collectiblePhoneStore,
 		Rating:                  ratingService,
 		Verification:            verificationService,
 		BotVerification:         botVerificationService,
 		ItemPrices:              postgres.NewItemPriceStore(pool),
-		UniqueGifts:             postgres.NewStarGiftClaimStore(pool),
+		UniqueGifts:             starGiftClaimStore,
 		TonDNS:                  tondns.New(cfg.CustomFragmentLiteserverConfigURL),
 		UsernameWallets:         postgres.NewStarGiftClaimStore(pool),
 	})
@@ -2656,7 +2815,8 @@ func run(logger *zap.Logger, opts runOptions) error {
 	if cfg.FrozenAccountPolicy == "ban" {
 		botAPIOptions = append(botAPIOptions, botapi.WithFreezeChecker(adminService))
 	}
-	if _, err := botapi.Start(ctx, cfg.BotAPIAddr, botsService, usersService, router, router, router, logger.Named("botapi"), botAPIOptions...); err != nil {
+	botAPIServer, err := botapi.Start(ctx, cfg.BotAPIAddr, botsService, usersService, router, router, router, logger.Named("botapi"), botAPIOptions...)
+	if err != nil {
 		return fmt.Errorf("start bot api: %w", err)
 	}
 	// Scoped tokens carry a bounded permission set; the master token stays
@@ -2677,6 +2837,82 @@ func run(logger *zap.Logger, opts runOptions) error {
 	}, adminService, logger.Named("adminapi")); err != nil {
 		return fmt.Errorf("start admin api: %w", err)
 	}
+
+	var serverlessHandler http.Handler
+	var serverlessStatic http.Handler
+	if cfg.ServerlessEnabled {
+		if token := strings.TrimSpace(cfg.ServerlessToken); token != "" {
+			appID, secret, ok := serverless.ParseToken(token)
+			if !ok {
+				return fmt.Errorf("serverless bootstrap token: invalid format")
+			}
+			if err := serverlessStore.RegisterApp(ctx, appID, secret, cfg.ServerlessBotID); err != nil {
+				return fmt.Errorf("serverless bootstrap token: %w", err)
+			}
+		}
+		var engine serverless.Engine = serverless.NewStubEngine()
+		serverlessDB := serverless.NewDatabase(cfg.ServerlessDataDir)
+		defer func() { _ = serverlessDB.Close() }()
+		if cfg.ServerlessEngine == "node" {
+			host := &serverless.RuntimeHost{
+				DB:     serverlessDB,
+				Client: serverless.NewEgressClient(),
+			}
+			if botAPIServer != nil && botAPIServer.Handler != nil {
+				host.API = &serverless.BotAPIProxy{
+					Handler: botAPIServer.Handler,
+					Token: func(callCtx context.Context, botID int64) (string, error) {
+						return botsService.AdminExportBotToken(callCtx, botID)
+					},
+				}
+			}
+			nodeEngine, err := serverless.NewNodeEngine(serverless.NodeEngineConfig{
+				NodePath:    cfg.ServerlessNodePath,
+				RuntimeRoot: cfg.ServerlessRuntimeRoot,
+				Host:        host,
+				Logger:      logger.Named("serverless-runtime"),
+			})
+			if err != nil {
+				return fmt.Errorf("start serverless runtime: %w", err)
+			}
+			defer func() { _ = nodeEngine.Close() }()
+			engine = nodeEngine
+		}
+		handler, err := serverless.NewServer(serverless.Config{
+			Store:         serverlessStore,
+			Engine:        engine,
+			Database:      serverlessDB,
+			Logger:        logger.Named("serverless"),
+			PublicBaseURL: cfg.ServerlessPublicBaseURL,
+			SiteBasePath:  cfg.ServerlessSiteBasePath,
+		})
+		if err != nil {
+			return fmt.Errorf("start serverless: %w", err)
+		}
+		serverlessHandler = handler
+		serverlessStatic = serverless.NewStaticServer(serverlessStore, logger.Named("serverless-static"))
+		// Dispatch only with a real runtime: the stub engine executes nothing, so
+		// letting it consume the queue would silently drop a bot's updates.
+		if strings.TrimSpace(cfg.BotAPIAddr) != "" && cfg.ServerlessEngine == "node" {
+			dispatcher, err := serverless.NewDispatcher(serverless.DispatcherConfig{
+				Store:   serverlessStore,
+				Engine:  engine,
+				Fetcher: router,
+				Project: botapi.APIUpdate,
+				Logger:  logger.Named("serverless-dispatch"),
+			})
+			if err != nil {
+				return fmt.Errorf("start serverless dispatcher: %w", err)
+			}
+			go dispatcher.Run(ctx)
+			logger.Info("Telegram Serverless update dispatch enabled")
+		}
+		logger.Info("Telegram Serverless management API enabled",
+			zap.String("base_path", cfg.ServerlessBasePath),
+			zap.String("engine", cfg.ServerlessEngine),
+			zap.Bool("bootstrap_token", strings.TrimSpace(cfg.ServerlessToken) != ""))
+	}
+
 	if _, err := web.Start(ctx, web.Config{
 		Addr:               cfg.PublicLinkWebAddr,
 		PublicBaseURL:      cfg.PublicBaseURL,
@@ -2712,10 +2948,14 @@ func run(logger *zap.Logger, opts runOptions) error {
 			CustomTemplatesDir: cfg.CustomDir,
 			Logger:             logger.Named("miniapps"),
 		}),
-		ModerationAppeals: moderationService,
-		TelegramLogin:     telegramLoginHTTPHandler,
-		TonConnectBridge:  tonConnectBridge,
-		WalletStream:      walletStreamHandler,
+		ModerationAppeals:  moderationService,
+		TelegramLogin:      telegramLoginHTTPHandler,
+		TonConnectBridge:   tonConnectBridge,
+		WalletStream:       walletStreamHandler,
+		Serverless:         serverlessHandler,
+		ServerlessBasePath: cfg.ServerlessBasePath,
+		ServerlessStatic:   serverlessStatic,
+		ServerlessSitePath: cfg.ServerlessSiteBasePath,
 	}, logger.Named("public-web")); err != nil {
 		return fmt.Errorf("start public Web: %w", err)
 	}

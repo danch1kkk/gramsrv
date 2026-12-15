@@ -415,6 +415,11 @@ type BotsService interface {
 
 	BotInvoiceByCharge(ctx context.Context, chargeID string) (domain.BotInvoice, bool, error)
 
+	// Message-less invoice links (Bot API createInvoiceLink).
+	CreateBotInvoiceLink(ctx context.Context, botUserID int64, title, description, payload string, amount int64) (domain.BotInvoiceLink, error)
+	BotInvoiceLinkBySlug(ctx context.Context, slug string) (domain.BotInvoiceLink, bool, error)
+	BotInvoiceLinkByCharge(ctx context.Context, chargeID string) (domain.BotInvoiceLink, bool, error)
+
 	PutWebViewCustomMethodQuery(ctx context.Context, botUserID, userID int64, method, paramsJSON string) (domain.BotWebViewCustomMethodQuery, error)
 }
 
@@ -738,6 +743,21 @@ type TranslationService interface {
 	Translate(ctx context.Context, req domain.TranslationRequest) (domain.TranslationResult, error)
 	SetPeerDisabled(ctx context.Context, userID int64, peer domain.Peer, disabled bool) (bool, error)
 	PeerDisabled(ctx context.Context, userID int64, peer domain.Peer) (bool, error)
+}
+
+// SIMBindService owns the Layer 237 account SIM-bind state machine. It is
+// protocol-agnostic and only exposes domain values to the RPC edge.
+type SIMBindService interface {
+	GetState(ctx context.Context, userID int64) (domain.SIMBindState, error)
+	Request(ctx context.Context, userID int64) (domain.SIMBindSentCode, error)
+	Confirm(ctx context.Context, userID int64, phoneCodeHash, phoneCode string, authKeyID [8]byte) (domain.SIMBindState, error)
+	RequestOutbound(ctx context.Context, userID int64) (domain.SIMBindChallenge, error)
+	ConfirmOutbound(ctx context.Context, userID int64, token string, authKeyID [8]byte) (domain.SIMBindState, error)
+	ReportState(ctx context.Context, userID int64, simChanged bool) (domain.SIMBindState, error)
+	ReportDiagnostics(ctx context.Context, userID int64, events int) (domain.SIMBindState, error)
+	// ProjectPrimary reports whether the deployment opts into projecting
+	// authorization.sim_bind_primary (TELESRV_SIM_BIND_PROJECT_PRIMARY).
+	ProjectPrimary() bool
 }
 
 // AlbumGroupService is an optional, production-required MessagesService capability:
@@ -1272,10 +1292,20 @@ type Deps struct {
 	// and per-post feedback. When nil the feed methods answer the empty/lenient
 	// default for the read paths and reject the stateful ones.
 	Feed store.FeedStore
+	// NewsFeed is the deployment's News feed availability published as the app
+	// config news_feed key and enforced on feed.* and the for_news join. It is
+	// wired from Config.NewsFeed via config.Load; the zero value fails closed
+	// (disabled), so a Deps built without it answers ACCESS_DENIED for feed.* and
+	// for_news rather than silently opening the surface.
+	NewsFeed domain.NewsFeedMode
 	// PeerSpam persists the viewer-scoped messages.reportSpam marking that backs
 	// dialog.spam and peerSettings.spam (Layer 235). When nil the marking is
 	// skipped: reportSpam/reportNotSpam still succeed and the flags stay false.
-	PeerSpam    store.PeerSpamStore
+	PeerSpam store.PeerSpamStore
+	// SIMBind owns the Layer 237 account SIM-bind state machine. When nil the
+	// account.*simBind* methods fail closed with SIM_BIND_UNAVAILABLE rather
+	// than reaching the unhandled-RPC trace.
+	SIMBind     SIMBindService
 	Limiter     RateLimiter
 	Metrics     Metrics
 	SecretChats SecretChatService
@@ -1285,7 +1315,9 @@ type Deps struct {
 	// the dev-only checkout behaviour.
 	PaymentProviders PaymentProvidersService
 	// Wallet is the Layer 230 in-app TON wallet; when nil, wallet.* returns WALLET_UNAVAILABLE.
-	Wallet WalletService
+	Wallet               WalletService
+	LocalWalletCards     LocalWalletCardStore
+	LocalWalletCardGifts LocalWalletCardGiftStore
 	// TonConnect is the TON Connect wallet backend. When nil the wallet.tonConnect*
 	// read-only methods keep their honest empty answers and the stateful ones
 	// refuse, exactly as an unconfigured deployment does.
@@ -1595,4 +1627,12 @@ type PollsService interface {
 	CreatePoll(ctx context.Context, def domain.PollDefinition) error
 	GetPollDefinition(ctx context.Context, pollID int64) (domain.PollDefinition, bool, error)
 	ListPollVotes(ctx context.Context, req domain.PollVotesListRequest) (domain.PollVotesList, error)
+}
+
+type LocalWalletCardStore interface {
+	CardLayout(int64, string) ([]byte, error)
+	SetCardLayout(int64, string, []byte) error
+}
+type LocalWalletCardGiftStore interface {
+	LocalWalletCardGifts(context.Context, int64, string, []string, int64, int) ([]domain.UniqueStarGift, error)
 }

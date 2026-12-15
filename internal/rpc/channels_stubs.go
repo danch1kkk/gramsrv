@@ -130,6 +130,28 @@ func (r *Router) onChannelsDeleteChannel(ctx context.Context, input tg.InputChan
 	if err != nil {
 		return nil, channelAdminErr(err)
 	}
+	// A deleted channel disappears from every viewer's News "Added" list and
+	// hidden-from-feed set.
+	if r.deps.Feed != nil {
+		if err := r.deps.Feed.RemoveFeedNewsChannelForChannel(ctx, res.Channel.ID); err != nil {
+			r.log.Warn("remove deleted channel from news lists failed",
+				zap.Int64("channel_id", res.Channel.ID), zap.Error(err))
+		}
+		if err := r.deps.Feed.RemoveFeedHiddenChannelForChannel(ctx, res.Channel.ID); err != nil {
+			r.log.Warn("remove deleted channel from hidden lists failed",
+				zap.Int64("channel_id", res.Channel.ID), zap.Error(err))
+		}
+		if mono := res.LinkedMonoforum; mono != nil {
+			if err := r.deps.Feed.RemoveFeedNewsChannelForChannel(ctx, mono.ID); err != nil {
+				r.log.Warn("remove deleted monoforum from news lists failed",
+					zap.Int64("channel_id", mono.ID), zap.Error(err))
+			}
+			if err := r.deps.Feed.RemoveFeedHiddenChannelForChannel(ctx, mono.ID); err != nil {
+				r.log.Warn("remove deleted monoforum from hidden lists failed",
+					zap.Int64("channel_id", mono.ID), zap.Error(err))
+			}
+		}
+	}
 	r.invalidateChannelFullBotInfoCacheForChannel(res.Channel.ID)
 	updates := r.channelStateUpdates(userID, res.Channel)
 	// The monoforum deleted together with the parent must also be sent as a
@@ -202,21 +224,13 @@ func (r *Router) onMessagesUnpinAllMessages(ctx context.Context, req *tg.Message
 	if _, ok := req.GetSavedPeerID(); ok {
 		return &tg.MessagesAffectedHistory{Pts: view.Channel.Pts, Offset: 0}, nil
 	}
-	res, err := r.deps.Channels.UnpinAllMessages(ctx, userID, domain.UnpinAllChannelMessagesRequest{
-		UserID:    userID,
-		ChannelID: peer.ID,
-		Date:      int(r.clock.Now().Unix()),
-	})
+	res, err := r.applyChannelUnpinAll(ctx, userID, peer.ID)
 	if err != nil {
 		if errors.Is(err, domain.ErrChannelNotModified) {
 			return &tg.MessagesAffectedHistory{Pts: view.Channel.Pts, Offset: 0}, nil
 		}
 		return nil, channelAdminErr(err)
 	}
-	r.invalidateRPCProjectionForChannel(res.Channel.ID)
-	r.enqueueChannelFanout(ctx, channelFanoutMessageBox, userID, res.Channel.ID, res.Event.Pts, res.Recipients, func(_ context.Context, viewerUserID int64) *tg.Updates {
-		return r.channelPinnedUpdates(viewerUserID, res)
-	})
 	return &tg.MessagesAffectedHistory{
 		Pts:      res.Event.Pts,
 		PtsCount: res.Event.PtsCount,

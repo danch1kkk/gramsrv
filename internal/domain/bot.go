@@ -385,6 +385,39 @@ const BotInvoiceMaxPayload = 64
 // WithGramsrvAdmin. Zero means the bot is not provisioned on this server.
 const GramsrvBotUserID = int64(0)
 
+// BotInvoiceLink is a message-less XTR invoice created by the Bot API
+// createInvoiceLink. The slug is the settlement key: unlike BotInvoice it has no
+// (chat, message) anchor, and payments.getPaymentForm / sendStarsForm resolve it
+// by slug alone.
+type BotInvoiceLink struct {
+	ID          int64
+	Slug        string
+	BotUserID   int64
+	Title       string
+	Description string
+	Amount      int64
+	Currency    string
+	Payload     string
+	ChargeID    string
+	PayerID     int64
+	Paid        bool
+	PaidAt      int
+	Date        int
+	Refunded    bool
+}
+
+// Settled reports whether the link has already been paid.
+func (l BotInvoiceLink) Settled() bool { return l.Paid && l.ChargeID != "" }
+
+// Valid reports whether the link describes a well-formed XTR sale.
+func (l BotInvoiceLink) Valid() bool {
+	return l.Slug != "" && l.BotUserID > 0 && l.Amount > 0 &&
+		l.Currency == PremiumCurrencyStars &&
+		utf8.RuneCountInString(l.Title) <= BotInvoiceMaxTitle &&
+		utf8.RuneCountInString(l.Description) <= BotInvoiceMaxDescription &&
+		len(l.Payload) <= BotInvoiceMaxPayload
+}
+
 // Valid reports whether the invoice describes a well-formed XTR sale.
 func (i BotInvoice) Valid() bool {
 	return i.BotUserID > 0 && i.ChatID != 0 && i.MessageID > 0 && i.Amount > 0 &&
@@ -445,6 +478,43 @@ type BotChatState struct {
 // FormatBotToken assembles the full bot token (<bot_user_id>:<secret>).
 func FormatBotToken(botUserID int64, secret string) string {
 	return strconv.FormatInt(botUserID, 10) + ":" + secret
+}
+
+// FormatBotCLIToken assembles a serverless CLI access token (app<id>:<secret>).
+func FormatBotCLIToken(appID, secret string) string {
+	return appID + ":" + secret
+}
+
+// ParseBotCLIToken parses a serverless CLI access token of the form
+// app<id>:<secret>, where <id> is decimal and <secret> uses [A-Za-z0-9_-]. It is
+// the single source of truth for the format, shared by config validation and the
+// serverless management API.
+func ParseBotCLIToken(token string) (appID, secret string, ok bool) {
+	appID, secret, found := strings.Cut(token, ":")
+	if !found || !ValidBotCLIAppID(appID) || secret == "" {
+		return "", "", false
+	}
+	for _, r := range secret {
+		switch {
+		case r >= 'A' && r <= 'Z', r >= 'a' && r <= 'z', r >= '0' && r <= '9', r == '_', r == '-':
+		default:
+			return "", "", false
+		}
+	}
+	return appID, secret, true
+}
+
+// ValidBotCLIAppID reports whether s is a well-formed serverless app id (app<digits>).
+func ValidBotCLIAppID(s string) bool {
+	if !strings.HasPrefix(s, "app") || len(s) <= 3 {
+		return false
+	}
+	for _, r := range s[3:] {
+		if r < '0' || r > '9' {
+			return false
+		}
+	}
+	return true
 }
 
 // ParseBotToken parses the full bot token. ok=false on an illegal format (without distinguishing the cause;
